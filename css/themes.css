@@ -1,0 +1,41 @@
+/* Fonts (self-hosted, SIL Open Font License — see assets/fonts) */
+@font-face { font-family: 'Lora'; src: url('../assets/fonts/lora-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Lora'; src: url('../assets/fonts/lora-latin-400-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Lora'; src: url('../assets/fonts/lora-latin-700-normal.woff2') format('woff2'); font-weight: 600 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('../assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2') format('woff2'); font-weight: 600 700; font-display: swap; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('../assets/fonts/cormorant-garamond-latin-600-normal.woff2') format('woff2'); font-weight: 400 600; font-display: swap; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('../assets/fonts/cormorant-garamond-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+
+/* Default theme variables ("Warm & peaceful"). JS overrides these from the chosen theme. */
+:root {
+  --bg: #faf6ef; --card: #fffdf8; --text: #2b2622; --muted: #5f554b;
+  --accent: #7a2b33; --accent-2: #b98a2e; --border: #e7dccb; --hl: #f6e3a1; --on-accent: #fff;
+  --ui-font: 'Atkinson Hyperlegible', system-ui, sans-serif; --ui-weight: 400;
+  --display-font: 'Cormorant Garamond', 'Lora', Georgia, serif;
+  --reader-font: 'Lora', Georgia, serif; --reader-size: 1.3125rem; --reader-lh: 1.8; --reader-width: 46rem; --reader-para: .6em; --reader-weight: 400;
+  --editor-font: 'Lora', Georgia, serif; --editor-size: 1.1875rem; --editor-lh: 1.7; --editor-para: .8em;
+  --ai-font: 'Atkinson Hyperlegible', system-ui, sans-serif; --ai-size: 1.125rem; --ai-lh: 1.7;
+  --radius: 18px; --radius-sm: 12px;
+  --shadow: 0 1px 2px rgba(60, 40, 20, .06), 0 6px 22px rgba(60, 40, 20, .07);
+  --shadow-lg: 0 18px 50px rgba(30, 20, 10, .22);
+  --ok: #2f6f3e; --warn: #8a5a00; --danger: #a12a2a;
+  --tap: 48px;
+  --sidebar-w: 260px;
+  color-scheme: light;
+}
+:root[data-scheme="dark"] {
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .35);
+  --ok: #7fd08f; --warn: #f0c066; --danger: #ff8f8f;
+}
+
+/* Highlight colors (verses + text). Translucent so they work on every theme. */
+:root {
+  --hl-yellow: rgba(250, 214, 70, .45); --hl-green: rgba(120, 200, 120, .40); --hl-blue: rgba(110, 170, 240, .38);
+  --hl-pink: rgba(240, 130, 170, .38); --hl-orange: rgba(250, 160, 80, .42); --hl-purple: rgba(170, 130, 230, .38);
+}
+
+/* Reader-only modes (independent of the app theme) */
+.reader[data-mode="light"] { --card: #ffffff; --text: #1d2127; --muted: #4f5866; --border: #dde2e8; background: #fff; color: #1d2127; }
+.reader[data-mode="sepia"] { --card: #f6eedb; --text: #3a2d1e; --muted: #5f4c37; --border: #dfcfae; background: #f6eedb; color: #3a2d1e; }
+.reader[data-mode="dark"] { --card: #1b1714; --text: #efe7da; --muted: #c2b6a6; --border: #3a322b; background: #1b1714; color: #efe7da; }

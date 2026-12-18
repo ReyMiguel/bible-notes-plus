@@ -1,0 +1,18 @@
+# Dependencies / test output
+node_modules/
+tests/node_modules/
+tests/shots/
+tests/test-results/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Never commit secrets or personal backups
+.env
+*.key
+bible-notes-plus-backup-*.json
+bible-notes-plus-recovery-code*.txt

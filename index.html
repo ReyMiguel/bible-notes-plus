@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self'; manifest-src 'self'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="author" content="Rey Miguel Querol">
+  <title>Bible Notes+</title>
+  <meta name="description" content="Read the Bible, keep personal and confidential notes, build Bible lessons, and study with a Bible-centered AI assistant. Works offline.">
+  <meta name="theme-color" content="#faf6ef">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/editor.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/embedded-data.js"></script>
+  <script src="js/boot.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div id="splash" aria-hidden="true">
+    <div class="splash-inner">
+      <img src="assets/icons/icon-192.png" alt="" width="96" height="96">
+      <p class="splash-title">Bible Notes+</p>
+      <p class="splash-greeting" id="splash-greeting"></p>
+    </div>
+  </div>
+
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#/home">
+        <img src="assets/icons/icon-192.png" alt="" width="40" height="40">
+        <span>Bible Notes<span class="plus">+</span></span>
+      </a>
+      <nav id="side-nav"></nav>
+      <div class="sidebar-credit" id="sidebar-credit"></div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-left" id="topbar-left"></div>
+        <h1 class="page-title" id="page-title">Bible Notes+</h1>
+        <div class="topbar-right">
+          <span class="status-pill offline-pill" id="offline-pill" hidden></span>
+          <span id="lock-pill"></span>
+        </div>
+      </header>
+      <main id="main" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Quick navigation"></nav>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <noscript><p class="noscript">Bible Notes+ needs JavaScript to run.</p></noscript>
+  <!-- js/boot.js starts the app (modules on the web, js/app.bundle.js when opened from disk). -->
+</body>
+</html>

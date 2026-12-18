@@ -1,0 +1,14 @@
+{
+  "name": "bible-notes-plus",
+  "version": "1.0.2",
+  "private": true,
+  "type": "module",
+  "description": "Bible Notes+ — offline-capable Bible reading, notes and AI Bible study PWA.",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "start": "python -m http.server 8080"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

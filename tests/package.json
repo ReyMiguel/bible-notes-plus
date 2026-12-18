@@ -1,0 +1,10 @@
+{
+  "name": "bible-notes-plus-tests",
+  "private": true,
+  "type": "module",
+  "description": "End-to-end browser tests for Bible Notes+. Serve the app on http://127.0.0.1:8765 first (or set BNP_URL).",
+  "scripts": {
+    "test": "node t1-bible.mjs && node t2-notes.mjs && node t3-security.mjs && node t4-ai.mjs && node t5-backup-pwa.mjs && node t6-pc-file.mjs && node t7-dev.mjs"
+  },
+  "devDependencies": { "playwright": "^1.50.0" }
+}

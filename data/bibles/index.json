@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "translations": [
+  {
+   "name": "World English Bible",
+   "abbr": "WEB",
+   "lang": "English",
+   "langCode": "en",
+   "description": "A modern English update of the American Standard Version. Uses the name \"Yahweh\" for God's covenant name.",
+   "license": "Public Domain",
+   "source": "github.com/TehShrike/world-english-bible (eBible.org text)",
+   "id": "web",
+   "sizeBytes": 4092046,
+   "files": 66,
+   "type": "downloadable"
+  },
+  {
+   "name": "King James Version (1769)",
+   "abbr": "KJV",
+   "lang": "English",
+   "langCode": "en",
+   "description": "The classic 1611 translation in its 1769 standard edition. Words in [brackets] were added by the translators for clarity.",
+   "license": "Public Domain (outside the United Kingdom, where Crown rights apply to printing)",
+   "source": "github.com/scrollmapper/bible_databases",
+   "id": "kjv",
+   "sizeBytes": 4217656,
+   "files": 66,
+   "type": "downloadable"
+  },
+  {
+   "name": "American Standard Version (1901)",
+   "abbr": "ASV",
+   "lang": "English",
+   "langCode": "en",
+   "description": "A literal American revision of the KJV, known for accuracy. Uses \"Jehovah\" for God's covenant name.",
+   "license": "Public Domain",
+   "source": "github.com/scrollmapper/bible_databases",
+   "id": "asv",
+   "sizeBytes": 4218792,
+   "files": 66,
+   "type": "downloadable"
+  },
+  {
+   "name": "Ang Biblia (1905)",
+   "abbr": "ABTAG1905",
+   "lang": "Filipino / Tagalog",
+   "langCode": "tl",
+   "description": "Ang klasikong salin ng Biblia sa Tagalog. The classic Tagalog translation.",
+   "license": "Public Domain",
+   "source": "github.com/scrollmapper/bible_databases",
+   "id": "tl1905",
+   "sizeBytes": 4930090,
+   "files": 66,
+   "type": "downloadable"
+  }
+ ]
+}

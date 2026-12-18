@@ -1,0 +1,27 @@
+Copyright (c) 2026 Rey Miguel Querol. All rights reserved.
+
+Bible Notes+ — including its source code (HTML, CSS, JavaScript), visual design,
+icons, interface text, reflections, and documentation — is the work of
+Rey Miguel Querol (https://github.com/ReyMiguel).
+
+You may view this repository and use the published app for personal purposes.
+You may NOT, without prior written permission from the copyright holder:
+  - copy, modify, or reuse the source code or design in another project;
+  - republish, redistribute, or host copies of this app or its code;
+  - sell, sublicense, or use it for any commercial purpose;
+  - present this work, or work derived from it, as your own.
+
+To request permission, contact the developer via GitHub: https://github.com/ReyMiguel
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY ARISING FROM THE USE OF THE SOFTWARE.
+
+-------------------------------------------------------------------------------
+Third-party content (NOT covered by the notice above; keeps its own terms):
+  - Bible texts in data/bibles/ — World English Bible, King James Version (1769),
+    American Standard Version (1901), Ang Biblia (1905): public domain.
+  - English Standard Version (ESV): (c) Crossway; not included in this repository,
+    loaded at runtime from the official ESV API under Crossway's terms.
+  - Fonts in assets/fonts/ (Lora, Atkinson Hyperlegible, Cormorant Garamond):
+    SIL Open Font License 1.1 — see the OFL-*.txt files.
