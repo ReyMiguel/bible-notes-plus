@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Status-bar icon for reminders: white open book with a cross (Android tints it automatically). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M11.25,1.5h1.5v2.25h2v1.5h-2v3h-1.5v-3h-2v-1.5h2z"/>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M11.25,10.2C9.2,9 6.4,8.7 3.5,9.1v10.6c2.9,-0.4 5.7,-0.1 7.75,1.2z"/>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M12.75,10.2C14.8,9 17.6,8.7 20.5,9.1v10.6c-2.9,-0.4 -5.7,-0.1 -7.75,1.2z"/>
+</vector>
