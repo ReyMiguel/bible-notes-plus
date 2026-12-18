@@ -19,6 +19,13 @@ Build **Bible Notes+**, a complete, installable, offline-capable PWA, per the 21
 - Default categories (Personal, Confidential, Bible Lessons) can be renamed and reordered but **not deleted** (Confidential is tied to encryption, Lessons to its own page).
 - Under "No lock", notes are still AES-encrypted, with a non-extractable device key. Backups of such notes require a backup password.
 
+## Session 4 — README restructure
+User asked for a typical portfolio README: what it is (description, screenshots, live link), features, tech used, short how-to-run, developer and license.
+- `README.md` rewritten in that format. The live link is "coming soon"; replace it with the GitHub Pages URL after publishing.
+- Tutorials moved, not deleted: `docs/SETUP.md` (run on PC, ESV/Gemini keys, proxy, PWA install, project structure, security notes, Bible sources, testing, known limitations) and `docs/PUBLISHING.md` (Git CLI + GitHub Pages guide).
+- New screenshots in `docs/screenshots/` (dashboard, bible-reader, note-editor, ai-assistant, mobile-home, mobile-bible) taken from the real app with sample notes.
+- Open question for the user: should `HANDOFF.md` and `docs/PUBLISHING.md` stay in the public repo? Both are currently included.
+
 ## Session 3 — Developer attribution (v1.0.2)
 User request: show "Rey Miguel Querol" as the developer with an About-the-developer description, to discourage copying.
 User's answers: bio = BS Information Technology student, Bulacan State University – Bustos Campus, studying infrastructure systems and development; made the app for his grandma to ease her tasks. Links = GitHub github.com/ReyMiguel, Facebook "Rey Miguel Querol" (name only, no URL given). License = **All rights reserved**. Placement = **About page** + **small footer in sidebar/menu** (splash not chosen).
