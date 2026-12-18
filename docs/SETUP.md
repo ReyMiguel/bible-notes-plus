@@ -64,6 +64,7 @@ These need internet: AI answers, downloading translations, the ESV (except up to
 
 ```
 index.html            App shell (CSP: scripts only from this site)
+capacitor.config.json · resources/ · .github/workflows/android-release.yml   Android app (see ANDROID.md)
 Start Bible Notes+.bat  Windows launcher (local server if Python exists, otherwise opens index.html)
 package.json · tools/build.mjs   Build step for js/app.bundle.js + js/embedded-data.js
 manifest.json         PWA manifest
@@ -73,6 +74,7 @@ js/
   boot.js             Starts the app: ES modules on the web, js/app.bundle.js when opened from disk
   app.bundle.js       Generated: all modules in one file (for file://)
   embedded-data.js    Generated: translation list + verse-of-the-day data (fetch() is blocked on file://)
+  native.js           Android app bridge (file saving/sharing, notifications); does nothing in the browser
   app.js              Startup, routes, offline indicator, service-worker registration
   navigation.js       Hash router, sidebar (desktop) and bottom bar (mobile)
   database.js         IndexedDB wrapper (all user data)
@@ -128,7 +130,7 @@ cd tests
 npm install
 npx playwright install chromium
 # in another terminal, serve the app on port 8765:  python -m http.server 8765
-npm test        # t6 also tests opening index.html straight from disk (file://)
+npm test        # t6: opening index.html from disk (file://); t8: Android app behaviour with a simulated native bridge
 ```
 
 The test results at the time of writing are in `HANDOFF.md` in the project folder.

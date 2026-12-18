@@ -5,10 +5,11 @@ import * as vault from './encryption.js';
 import { h, btn, modal, toast, downloadFile, pickFile, confirmDialog, fmtDate, alertDialog } from './utils.js';
 import { t } from './i18n.js';
 import { getPrefs, loadPrefs, applyPrefs } from './prefs.js';
+import { syncNativeReminders } from './reminders.js';
 
 export const BACKUP_FORMAT = 'bible-notes-plus-backup';
 export const BACKUP_VERSION = 1;
-export const APP_VERSION = '1.0.2';
+export const APP_VERSION = '1.1.0';
 const DATA_STORES = ['notes', 'categories', 'bookmarks', 'highlights', 'history', 'progress', 'conversations', 'plans', 'reminders'];
 
 /** Gather all user data. Confidential notes stay encrypted (vault metadata travels with them). */
@@ -191,6 +192,7 @@ async function doImport(obj, mode, includeSettings, vaultConflict) {
     if (d.secrets.esvKey && !(await db.getSetting('esvKey', ''))) await db.setSetting('esvKey', d.secrets.esvKey);
   }
   const { ensureDefaults } = await import('./categories.js'); await ensureDefaults();
+  syncNativeReminders();
   return { added, replaced, skippedSecret };
 }
 

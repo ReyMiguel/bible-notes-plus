@@ -3,6 +3,7 @@
 
 import { t } from './i18n.js';
 import { icon } from './icons.js';
+import * as native from './native.js';
 
 export const $ = (sel, root = document) => root.querySelector(sel);
 export const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -201,6 +202,10 @@ export function formDialog(title, fields, { okLabel = t('save'), intro } = {}) {
 
 /* ---------- Files ---------- */
 export function downloadFile(filename, content, mime = 'application/json') {
+  // Android app: WebView can't download blobs, so save the file and open the share sheet instead.
+  if (native.isNative()) {
+    return native.saveFile(filename, content, mime).catch((e) => { if (!/cancel/i.test(e?.message || '')) toast(t('errSaveFile') + ' ' + (e?.message || ''), 'error'); });
+  }
   const blob = content instanceof Blob ? content : new Blob([content], { type: mime });
   const url = URL.createObjectURL(blob);
   const a = h('a', { href: url, download: filename });
@@ -225,6 +230,9 @@ export async function copyText(text) {
 }
 
 export async function shareText(title, text) {
+  if (native.isNative()) {
+    try { return await native.shareNative({ title, text }); } catch (e) { if (/cancel/i.test(e?.message || '')) return 'cancelled'; }
+  }
   if (navigator.share) {
     try { await navigator.share({ title, text }); return 'shared'; }
     catch (e) { if (e.name === 'AbortError') return 'cancelled'; }

@@ -18,6 +18,7 @@ import { renderDownloads } from './bible-downloads.js';
 import { renderBookmarks } from './bookmarks.js';
 import { renderPlans } from './plans.js';
 import { renderSettings } from './settings.js';
+import { isNative, initNativeListeners } from './native.js';
 
 async function boot() {
   try { await openDB(); }
@@ -58,6 +59,7 @@ async function boot() {
   window.__bnpStarted = true;
   hideSplash();
   startReminderEngine();
+  initNativeListeners();
   registerServiceWorker();
   requestPersistence();
 }
@@ -87,7 +89,8 @@ function initOfflineIndicator() {
 
 function registerServiceWorker() {
   // Service workers only exist for http(s) pages (not when index.html is opened from disk).
-  if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
+  // Not in the Android app either: its files are already inside the APK.
+  if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol) || isNative()) return;
   navigator.serviceWorker.register('service-worker.js').then(reg => {
     const promptUpdate = (worker) => {
       const bar = h('div', { class: 'update-bar', role: 'status' }, h('span', {}, t('updateAvailable')),

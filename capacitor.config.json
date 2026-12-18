@@ -1,0 +1,15 @@
+{
+  "appId": "io.github.reymiguel.biblenotes",
+  "appName": "Bible Notes+",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#faf6ef"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_bible",
+      "iconColor": "#7a2b33"
+    }
+  }
+}

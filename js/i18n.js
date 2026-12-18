@@ -2,6 +2,9 @@
 // English for longer help texts. Placeholders use {name}.
 const en = {
   // Developer
+  errSaveFile: 'The file could not be saved.', sharingAsFile: 'Opening the share menu — choose where to save or send this file.', errScheduleReminders: 'Reminders could not be scheduled on this phone.',
+  remExplainApp: 'Reminders are delivered by Android as normal notifications, even when Bible Notes+ is closed. They may arrive a few minutes late to save battery.',
+  permDeniedHelpApp: 'Notifications are turned off for Bible Notes+. Open Android Settings → Apps → Bible Notes+ → Notifications and turn them on.',
   developedBy: 'Developed by', allRightsReserved: 'All rights reserved', aboutDeveloper: 'About the developer',
   devRole: 'Developer and designer of Bible Notes+',
   devBio1: 'I am a BS Information Technology student at Bulacan State University – Bustos Campus, studying infrastructure systems and development.',

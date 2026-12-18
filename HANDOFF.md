@@ -1,6 +1,6 @@
 # HANDOFF — Bible Notes+
 
-_Last updated: 2026-12-18 23:00 (Asia/Manila), v1.0.2_
+_Last updated: 2026-12-19 00:30 (Asia/Manila), v1.1.0_
 
 ## Objective
 Build **Bible Notes+**, a complete, installable, offline-capable PWA, per the 21-section specification. It uses vanilla HTML/CSS/JS, IndexedDB, Web Crypto and Gemini, with no frameworks and no backend. Then help the user publish it to GitHub using the Git command line.
@@ -18,6 +18,16 @@ Build **Bible Notes+**, a complete, installable, offline-capable PWA, per the 21
 - "Both" PIN + password means **both are required** to unlock.
 - Default categories (Personal, Confidential, Bible Lessons) can be renamed and reordered but **not deleted** (Confidential is tied to encryption, Lessons to its own page).
 - Under "No lock", notes are still AES-encrypted, with a non-extractable device key. Backups of such notes require a backup password.
+
+## Session 5 — Android APK via GitHub Actions (v1.1.0)
+User's choices: GitHub only (no Play Store, no PWABuilder); a proper signing key (installs Java once); add Android add-ons so backups, sharing, Print/PDF and reminders work in the APK.
+Done:
+- Capacitor 9.2 wrapper: `capacitor.config.json` (appId `io.github.reymiguel.biblenotes`), `tools/prepare-www.mjs` (`npm run www` → www/), `resources/` (icon, adaptive icon, splash, light/dark, status-bar icon `ic_stat_bible`). `android/` and `www/` are generated in CI and git-ignored. Keystores are git-ignored too.
+- `.github/workflows/android-release.yml`: on tag `v*` or manual run, it uses Node 24 + JDK 21 + Android SDK, runs `cap add android`, generates the icons, sets versionCode = MA*10000+MI*100+PA from the tag, `cap sync`, `gradlew assembleRelease`, then zipalign + apksigner with secrets, an artifact, and `gh release create`/upload. It fails early with a clear message if secrets are missing.
+- `js/native.js` (uses `Capacitor.nativePromise`, no npm import): saveFile → Filesystem (CACHE) + Share sheet; shareNative; reminders as weekly LocalNotifications (`on: {weekday 1=Sun, hour, minute}`, `isExactNotification:false` so no exact-alarm settings screen); notification tap → navigate. Wired into utils.downloadFile/shareText, notes.printDocument (shares a styled HTML file), vault-ui printText, reminders (async permission, sync on change/import/start), app.js (no SW in the APK), bible-downloads (book files are local in the APK → readable offline).
+- Guide: `docs/ANDROID.md` (winget Temurin JDK + GitHub CLI, keytool, `gh secret set` ×4, tag → release, test builds, troubleshooting, installing). README/SETUP updated.
+- Verified here: npm install, `cap add android`, `capacitor-assets generate` (74 images), version stamping, `cap sync` (3 plugins found), keytool command + base64 round-trip (with CRLF). New `tests/t8-native.mjs` 16/16 with a simulated native bridge. Regression t1–t7: 165/165. **Total 181/181.**
+- **NOT verified:** the actual Gradle compile/sign/release on GitHub (this workspace can't reach Google's Android SDK/Maven). The first real run will be on GitHub. Also unverified on a real phone: notifications, the share sheet, the WebView behaviour of Gemini/ESV requests from https://localhost, and `target=_blank` links.
 
 ## Session 4 — README restructure
 User asked for a typical portfolio README: what it is (description, screenshots, live link), features, tech used, short how-to-run, developer and license.
@@ -76,6 +86,11 @@ Everything is in the project folder: `index.html`, `manifest.json`, `service-wor
 1. User: test with real **ESV** and **Gemini** keys (Settings → Bible / AI → Save & test).
 2. User: push to GitHub and enable Pages (README §5), then install on the Xiaomi phone.
 3. Optional: QR code for authenticator setup; fuller Tagalog translation of the help texts; more reading-plan templates.
+
+## Exact next action (after session 5)
+1. Push the project to GitHub (docs/PUBLISHING.md).
+2. One-time Android setup (docs/ANDROID.md steps 1–3).
+3. `git tag v1.1.0` and `git push origin v1.1.0`, then `gh run watch`. If it fails: `gh run view --log-failed` and send the log to Claude.
 
 ## Exact next action (after session 2)
 1. Delete the old book files: in PowerShell, `cd "D:\Projects for Portfolio\Bible Notes+"; Remove-Item data\bibles\*\*.json`

@@ -3,6 +3,7 @@ import * as vault from './encryption.js';
 import { h, btn, modal, toast, downloadFile, uid, $, clear, alertDialog } from './utils.js';
 import { icon } from './icons.js';
 import { t } from './i18n.js';
+import * as native from './native.js';
 
 function field(label, input, help) {
   const id = 'v-' + uid(); input.id = id;
@@ -103,6 +104,7 @@ export function showRecoveryCode(code) {
 }
 
 function printText(text) {
+  if (native.isNative()) { downloadFile('bible-notes-plus-recovery-code.txt', text, 'text/plain'); return; }
   const w = window.open('', '_blank', 'noopener=no,width=600,height=500');
   if (!w) { alertDialog(t('popupBlocked')); return; }
   const pre = w.document.createElement('pre');

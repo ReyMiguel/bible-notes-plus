@@ -1,14 +1,24 @@
 {
   "name": "bible-notes-plus",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
-  "description": "Bible Notes+ — offline-capable Bible reading, notes and AI Bible study PWA.",
+  "description": "Bible Notes+ \u2014 offline-capable Bible reading, notes and AI Bible study PWA.",
   "scripts": {
     "build": "node tools/build.mjs",
+    "www": "node tools/prepare-www.mjs",
     "start": "python -m http.server 8080"
   },
   "devDependencies": {
+    "@capacitor/assets": "4.0.0",
+    "@capacitor/cli": "9.2.0",
     "esbuild": "^0.28.2"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.0",
+    "@capacitor/core": "9.2.0",
+    "@capacitor/filesystem": "9.0.0",
+    "@capacitor/local-notifications": "9.0.1",
+    "@capacitor/share": "9.0.2"
   }
 }

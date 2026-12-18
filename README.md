@@ -29,7 +29,7 @@ Bible Notes+ was made with senior citizens in mind: large readable text, clear l
 - **Reading plans:** ready-made plans (Bible in a year, Gospels in 30 days, and more) or your own custom plan.
 - **Personalization:** six themes, adjustable fonts and sizes, English or Filipino interface, and reminders.
 - **Backup and restore:** move all your notes to another device, with an optional password-protected backup.
-- **Works everywhere:** install it like an app on Android or Windows, or just open it in a browser. It also works offline.
+- **Works everywhere:** Android app (APK), installable web app on Android and Windows, or just a browser. It also works offline.
 
 ## Tech used
 
@@ -41,15 +41,17 @@ Bible Notes+ was made with senior citizens in mind: large readable text, clear l
 | **AI** | Google Gemini API (streaming) |
 | **Bible text** | ESV API (Crossway) and public-domain translations |
 | **App** | Progressive Web App: Service Worker, Web App Manifest |
+| **Android app** | Capacitor (Filesystem, Share, Local Notifications), built and signed by GitHub Actions |
 | **Tooling** | esbuild (bundle for opening from disk), Playwright (automated browser tests) |
 
 ## How to run it
 
 - **On a PC:** double-click `index.html` (Chrome or Edge), or `Start Bible Notes+.bat`.
-- **Online:** open the live app link above. On Android, choose **⋮ → Install app**.
+- **Android app:** download the latest `.apk` from this repository's **Releases** page and install it (Android 8.0+). It works fully offline.
+- **Online:** open the live app link above. On Android, you can also choose **⋮ → Install app** in Chrome.
 - **Optional:** add a free ESV API key and Gemini API key in **Settings** to turn on the ESV and the AI assistant.
 
-Full setup, configuration and testing instructions are in [docs/SETUP.md](docs/SETUP.md).
+Full setup, configuration and testing instructions are in [docs/SETUP.md](docs/SETUP.md). How the APK is built and released: [docs/ANDROID.md](docs/ANDROID.md).
 
 ---
 

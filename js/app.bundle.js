@@ -341,6 +341,11 @@
     "js/i18n.js"() {
       en = {
         // Developer
+        errSaveFile: "The file could not be saved.",
+        sharingAsFile: "Opening the share menu \u2014 choose where to save or send this file.",
+        errScheduleReminders: "Reminders could not be scheduled on this phone.",
+        remExplainApp: "Reminders are delivered by Android as normal notifications, even when Bible Notes+ is closed. They may arrive a few minutes late to save battery.",
+        permDeniedHelpApp: "Notifications are turned off for Bible Notes+. Open Android Settings \u2192 Apps \u2192 Bible Notes+ \u2192 Notifications and turn them on.",
         developedBy: "Developed by",
         allRightsReserved: "All rights reserved",
         aboutDeveloper: "About the developer",
@@ -1493,6 +1498,107 @@
     }
   });
 
+  // js/native.js
+  async function blobToBase64(blob) {
+    const buf = new Uint8Array(await blob.arrayBuffer());
+    let s = "";
+    for (let i = 0; i < buf.length; i += 32768) s += String.fromCharCode.apply(null, buf.subarray(i, i + 32768));
+    return btoa(s);
+  }
+  async function saveFile(filename, content, mime = "application/octet-stream", dialogTitle = "Save or share") {
+    const path = `exports/${Date.now()}-${safeName(filename)}`;
+    const opts = { path, directory: "CACHE", recursive: true };
+    if (content instanceof Blob) opts.data = await blobToBase64(content);
+    else {
+      opts.data = String(content);
+      opts.encoding = "utf8";
+    }
+    const res = await call("Filesystem", "writeFile", opts);
+    await call("Share", "share", { title: filename, files: [res.uri], dialogTitle });
+    return "shared";
+  }
+  async function shareNative({ title, text }) {
+    await call("Share", "share", { title, text, dialogTitle: title });
+    return "shared";
+  }
+  function notifId(reminderId, day) {
+    let h2 = 0;
+    for (const ch of String(reminderId)) h2 = h2 * 31 + ch.charCodeAt(0) | 0;
+    return Math.abs(h2) % 2e8 * 10 + day + 1;
+  }
+  async function notificationPermission() {
+    try {
+      const r = await call("LocalNotifications", "checkPermissions");
+      return r.display === "granted" ? "granted" : r.display === "denied" ? "denied" : "default";
+    } catch {
+      return "unsupported";
+    }
+  }
+  async function requestNotificationPermission() {
+    try {
+      const r = await call("LocalNotifications", "requestPermissions");
+      return r.display === "granted" ? "granted" : r.display === "denied" ? "denied" : "default";
+    } catch {
+      return "unsupported";
+    }
+  }
+  async function syncReminderNotifications(reminders2, texts, getStoredIds, setStoredIds) {
+    const old = await getStoredIds() || [];
+    if (old.length) {
+      try {
+        await call("LocalNotifications", "cancel", { notifications: old.map((id) => ({ id })) });
+      } catch {
+      }
+    }
+    const list = [];
+    for (const r of reminders2) {
+      if (!r.enabled) continue;
+      const [hour, minute] = r.time.split(":").map(Number);
+      const { title, body, url } = texts(r);
+      for (const d of r.days) {
+        list.push({
+          id: notifId(r.id, d),
+          title,
+          body,
+          schedule: { on: { weekday: d + 1, hour, minute }, allowWhileIdle: true },
+          // Android weekday: Sunday = 1
+          isExactNotification: false,
+          // inexact: may arrive a few minutes late, but needs no special alarm permission
+          extra: { url }
+        });
+      }
+    }
+    if (list.length) {
+      if (await notificationPermission() !== "granted") await requestNotificationPermission();
+      await call("LocalNotifications", "schedule", { notifications: list });
+    }
+    await setStoredIds(list.map((n) => n.id));
+    return list.length;
+  }
+  async function showNotificationNow(title, body, url = "#/home") {
+    await call("LocalNotifications", "schedule", { notifications: [{ id: 1999999999, title, body, isExactNotification: false, extra: { url } }] });
+  }
+  function initNativeListeners() {
+    if (!isNative()) return;
+    try {
+      cap().addListener("LocalNotifications", "localNotificationActionPerformed", (ev) => {
+        const url = ev?.notification?.extra?.url;
+        if (url && url.startsWith("#/")) location.hash = url;
+      });
+    } catch (e) {
+      console.warn("Notification listener unavailable", e);
+    }
+  }
+  var cap, isNative, call, safeName;
+  var init_native = __esm({
+    "js/native.js"() {
+      cap = () => window.Capacitor;
+      isNative = () => !!(cap() && typeof cap().isNativePlatform === "function" && cap().isNativePlatform());
+      call = (plugin, method, options = {}) => cap().nativePromise(plugin, method, options);
+      safeName = (name) => String(name || "file").replace(/[^\w\-. ]+/g, "").replace(/\s+/g, " ").trim().slice(0, 80) || "file";
+    }
+  });
+
   // js/utils.js
   var utils_exports = {};
   __export(utils_exports, {
@@ -1746,6 +1852,11 @@
     });
   }
   function downloadFile(filename, content, mime = "application/json") {
+    if (isNative()) {
+      return saveFile(filename, content, mime).catch((e) => {
+        if (!/cancel/i.test(e?.message || "")) toast(t("errSaveFile") + " " + (e?.message || ""), "error");
+      });
+    }
     const blob = content instanceof Blob ? content : new Blob([content], { type: mime });
     const url = URL.createObjectURL(blob);
     const a = h("a", { href: url, download: filename });
@@ -1780,6 +1891,13 @@
     }
   }
   async function shareText(title, text) {
+    if (isNative()) {
+      try {
+        return await shareNative({ title, text });
+      } catch (e) {
+        if (/cancel/i.test(e?.message || "")) return "cancelled";
+      }
+    }
     if (navigator.share) {
       try {
         await navigator.share({ title, text });
@@ -1818,6 +1936,7 @@
     "js/utils.js"() {
       init_i18n();
       init_icons();
+      init_native();
       $ = (sel, root = document) => root.querySelector(sel);
       $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
       modalStack = [];
@@ -2555,6 +2674,10 @@ If you lose BOTH your PIN/password AND this code, your confidential notes cannot
     });
   }
   function printText(text) {
+    if (isNative()) {
+      downloadFile("bible-notes-plus-recovery-code.txt", text, "text/plain");
+      return;
+    }
     const w = window.open("", "_blank", "noopener=no,width=600,height=500");
     if (!w) {
       alertDialog(t("popupBlocked"));
@@ -2669,6 +2792,7 @@ If you lose BOTH your PIN/password AND this code, your confidential notes cannot
       init_utils();
       init_icons();
       init_i18n();
+      init_native();
       pinInput = () => h("input", { type: "password", inputmode: "numeric", autocomplete: "off", pattern: "[0-9]{6,12}", maxlength: 12, class: "input-lg" });
       pwInput = () => h("input", { type: "password", autocomplete: "new-password", minlength: 8, class: "input-lg" });
     }
@@ -2933,7 +3057,7 @@ If you lose BOTH your PIN/password AND this code, your confidential notes cannot
     if (stored) return { verses: stored.c[c - 1] || [], source: "offline", trans };
     const key = `${trans}:${b}`;
     if (memBooks.has(key)) return { verses: memBooks.get(key).c[c - 1] || [], source: "online", trans };
-    if (!navigator.onLine && !IS_FILE) throw new BibleUnavailableError(t("errNotDownloadedOffline", { t: translationAbbr(trans) }), "offline");
+    if (!navigator.onLine && !LOCAL_FILES()) throw new BibleUnavailableError(t("errNotDownloadedOffline", { t: translationAbbr(trans) }), "offline");
     try {
       const data = await fetchBookFile(trans, b);
       remember(key, data);
@@ -3083,7 +3207,7 @@ If you lose BOTH your PIN/password AND this code, your confidential notes cannot
   async function downloadTranslation(trans, onProgress = () => {
   }) {
     if (active.has(trans)) return;
-    if (!navigator.onLine && !IS_FILE) throw new Error(t("errOfflineDownload"));
+    if (!navigator.onLine && !LOCAL_FILES()) throw new Error(t("errOfflineDownload"));
     const controller = new AbortController();
     active.set(trans, { controller });
     const rec = await get("translations", trans) || { id: trans, books: [], bytes: 0 };
@@ -3224,7 +3348,7 @@ If you lose BOTH your PIN/password AND this code, your confidential notes cannot
         } }));
       };
       const start = async () => {
-        if (!navigator.onLine && !IS_FILE) {
+        if (!navigator.onLine && !LOCAL_FILES()) {
           toast(t("errOfflineDownload"), "error");
           return;
         }
@@ -3285,7 +3409,7 @@ If you lose BOTH your PIN/password AND this code, your confidential notes cannot
     }
     draw();
   }
-  var ESV_COPYRIGHT, ESV_MAX_CACHED_VERSES, ESV, UNAVAILABLE, catalog, IS_FILE, BibleUnavailableError, memBooks, inflight, fold, active;
+  var ESV_COPYRIGHT, ESV_MAX_CACHED_VERSES, ESV, UNAVAILABLE, catalog, IS_FILE, LOCAL_FILES, BibleUnavailableError, memBooks, inflight, fold, active;
   var init_bible_downloads = __esm({
     "js/bible-downloads.js"() {
       init_database();
@@ -3294,6 +3418,7 @@ If you lose BOTH your PIN/password AND this code, your confidential notes cannot
       init_i18n();
       init_bibleref();
       init_prefs();
+      init_native();
       ESV_COPYRIGHT = "Scripture quotations are from the ESV\xAE Bible (The Holy Bible, English Standard Version\xAE), \xA9 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.";
       ESV_MAX_CACHED_VERSES = 500;
       ESV = {
@@ -3316,6 +3441,7 @@ If you lose BOTH your PIN/password AND this code, your confidential notes cannot
       ];
       catalog = null;
       IS_FILE = location.protocol === "file:";
+      LOCAL_FILES = () => IS_FILE || isNative();
       BibleUnavailableError = class extends Error {
         constructor(message, code) {
           super(message);
@@ -4714,6 +4840,14 @@ ${m.text}`;
     return Promise.all(recs.slice(0, limit).map(openRecord));
   }
   function printDocument(title, html, subtitle = "") {
+    if (isNative()) {
+      const esc = (x) => String(x || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+      const doc = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>body{font:17px/1.6 Georgia,serif;max-width:760px;margin:24px auto;padding:0 16px;color:#222}h1{font-size:1.8em}blockquote{border-left:4px solid #b98a2e;margin:12px 0;padding:6px 14px;background:#faf5ea}img{max-width:100%}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}.sub,.foot{color:#666;font-size:.9em}</style></head><body><h1>${esc(title || t("untitled"))}</h1>${subtitle ? `<p class="sub">${esc(subtitle)}</p>` : ""}${sanitizeHTML(html)}<p class="foot">Bible Notes+ \xB7 ${esc(fmtDate(Date.now()))}</p></body></html>`;
+      toast(t("sharingAsFile"), "info");
+      return saveFile(`${(title || "note").slice(0, 60)}.html`, doc, "text/html", t("printPdf")).catch((e) => {
+        if (!/cancel/i.test(e?.message || "")) toast(t("errSaveFile") + " " + (e?.message || ""), "error");
+      });
+    }
     const root = h("div", { id: "print-root" });
     root.append(h("h1", {}, title || t("untitled")));
     if (subtitle) root.append(h("p", { class: "print-sub" }, subtitle));
@@ -5248,6 +5382,7 @@ ${m.text}`;
       init_vault_ui();
       init_prefs();
       init_navigation();
+      init_native();
       SECURE_CAT = "confidential";
       plainCache = /* @__PURE__ */ new Map();
       events.addEventListener("locked", () => plainCache.clear());
@@ -5300,17 +5435,20 @@ ${m.text}`;
   init_database();
   init_utils();
   init_i18n();
+  init_native();
   var TYPES = [["verse", "remVerse"], ["reading", "remReading"], ["devotional", "remDevotional"], ["study", "remStudy"], ["personal", "remPersonal"]];
   var DAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
   var timer = null;
   async function listReminders() {
     return (await getAll("reminders")).sort((a, b) => a.time.localeCompare(b.time));
   }
-  function notificationSupport() {
+  async function notificationSupport() {
+    if (isNative()) return notificationPermission();
     if (!("Notification" in window)) return "unsupported";
     return Notification.permission;
   }
   async function requestPermission() {
+    if (isNative()) return requestNotificationPermission();
     if (!("Notification" in window)) return "unsupported";
     try {
       return await Notification.requestPermission();
@@ -5324,12 +5462,39 @@ ${m.text}`;
     x.setHours(hh, mm, 0, 0);
     return x;
   }
-  async function fire(r) {
+  function reminderText(r) {
     const title = r.label || t(TYPES.find((x) => x[0] === r.type)?.[1] || "reminder");
     const body = { verse: t("remVerseBody"), reading: t("remReadingBody"), devotional: t("remDevotionalBody"), study: t("remStudyBody"), personal: r.note || t("remPersonalBody") }[r.type];
     const url = { verse: "#/home", reading: "#/bible", devotional: "#/ai?mode=devotional", study: "#/lessons", personal: "#/notes" }[r.type] || "#/home";
+    return { title, body, url };
+  }
+  async function syncNativeReminders() {
+    if (!isNative()) return;
+    try {
+      await syncReminderNotifications(
+        await listReminders(),
+        reminderText,
+        () => getSetting("nativeReminderIds", []),
+        (ids) => setSetting("nativeReminderIds", ids)
+      );
+    } catch (e) {
+      console.warn("Could not schedule reminders", e);
+      toast(t("errScheduleReminders"), "error");
+    }
+  }
+  async function fire(r) {
+    const { title, body, url } = reminderText(r);
     let shown = false;
-    if (notificationSupport() === "granted") {
+    if (isNative()) {
+      try {
+        await showNotificationNow(title, body, url);
+        shown = true;
+      } catch {
+      }
+      toast(`\u{1F514} ${title} \u2014 ${body}`, "info", 8e3);
+      return shown;
+    }
+    if (await notificationSupport() === "granted") {
       try {
         const reg = await navigator.serviceWorker?.getRegistration();
         if (reg) {
@@ -5360,6 +5525,10 @@ ${m.text}`;
   }
   function startReminderEngine() {
     clearInterval(timer);
+    if (isNative()) {
+      syncNativeReminders();
+      return;
+    }
     checkReminders();
     timer = setInterval(checkReminders, 3e4);
     document.addEventListener("visibilitychange", () => {
@@ -5372,24 +5541,22 @@ ${m.text}`;
   }
   async function renderReminderSettings(host) {
     clear(host);
-    const support = notificationSupport();
     const permRow = h("div", { class: "stack-sm" });
-    const drawPerm = () => {
+    const drawPerm = async () => {
+      const s = await notificationSupport();
       clear(permRow);
-      const s = notificationSupport();
       permRow.append(
-        h("p", { class: "muted" }, t("remExplain")),
+        h("p", { class: "muted" }, isNative() ? t("remExplainApp") : t("remExplain")),
         h("p", {}, h("strong", {}, t("notifications") + ": "), t("perm_" + s)),
         s === "default" ? btn(t("allowNotifications"), { icon: "bell", kind: "primary", onClick: async () => {
           await requestPermission();
           drawPerm();
         } }) : "",
-        s === "denied" ? h("p", { class: "warn-box" }, t("permDeniedHelp")) : "",
+        s === "denied" ? h("p", { class: "warn-box" }, isNative() ? t("permDeniedHelpApp") : t("permDeniedHelp")) : "",
         s === "granted" ? btn(t("testNotification"), { icon: "bell", onClick: () => fire({ id: "test", type: "verse", label: t("testNotification") }) }) : ""
       );
     };
     drawPerm();
-    void support;
     const list = h("div", { class: "stack-sm" });
     host.append(permRow, list, btn(t("addReminder"), { icon: "plus", kind: "primary", onClick: () => edit(null) }));
     async function draw() {
@@ -5411,12 +5578,14 @@ ${m.text}`;
           h("label", { class: "check-row" }, h("input", { type: "checkbox", checked: r.enabled, onchange: async (e) => {
             r.enabled = e.target.checked;
             await put("reminders", r);
+            syncNativeReminders();
           } }), h("span", {}, t("enabled"))),
           btn(t("edit"), { icon: "edit", small: true, onClick: () => edit(r) }),
           btn(t("delete"), { icon: "trash", small: true, kind: "danger-ghost", onClick: async () => {
             if (await confirmDialog(t("confirmDeleteReminder"), { danger: true, okLabel: t("delete") })) {
               await del("reminders", r.id);
               draw();
+              syncNativeReminders();
             }
           } })
         )
@@ -5451,10 +5620,11 @@ ${m.text}`;
           await put("reminders", rec);
           toast(t("saved"), "success");
           draw();
-          if (notificationSupport() === "default") {
+          if (await notificationSupport() === "default") {
             await requestPermission();
             drawPerm();
           }
+          syncNativeReminders();
         } }]
       });
     }
@@ -6501,7 +6671,7 @@ ${m.text}`;
   init_prefs();
   var BACKUP_FORMAT = "bible-notes-plus-backup";
   var BACKUP_VERSION = 1;
-  var APP_VERSION = "1.0.2";
+  var APP_VERSION = "1.1.0";
   var DATA_STORES = ["notes", "categories", "bookmarks", "highlights", "history", "progress", "conversations", "plans", "reminders"];
   async function collectBackup({ includeKeys = false } = {}) {
     const data = {};
@@ -6738,6 +6908,7 @@ ${m.text}`;
     }
     const { ensureDefaults: ensureDefaults2 } = await Promise.resolve().then(() => (init_categories(), categories_exports));
     await ensureDefaults2();
+    syncNativeReminders();
     return { added, replaced, skippedSecret };
   }
   function foreignVaultDialog(meta) {
@@ -7353,6 +7524,7 @@ ${m.text}`;
   }
 
   // js/app.js
+  init_native();
   async function boot() {
     try {
       await openDB();
@@ -7399,6 +7571,7 @@ ${m.text}`;
     window.__bnpStarted = true;
     hideSplash();
     startReminderEngine();
+    initNativeListeners();
     registerServiceWorker();
     requestPersistence();
   }
@@ -7435,7 +7608,7 @@ ${m.text}`;
     update();
   }
   function registerServiceWorker() {
-    if (!("serviceWorker" in navigator) || !/^https?:$/.test(location.protocol)) return;
+    if (!("serviceWorker" in navigator) || !/^https?:$/.test(location.protocol) || isNative()) return;
     navigator.serviceWorker.register("service-worker.js").then((reg) => {
       const promptUpdate = (worker) => {
         const bar2 = h(

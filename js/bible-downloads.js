@@ -9,6 +9,7 @@ import { icon } from './icons.js';
 import { t } from './i18n.js';
 import { bookName, BOOKS } from './bibleref.js';
 import { getPrefs } from './prefs.js';
+import { isNative } from './native.js';
 
 export const ESV_COPYRIGHT = 'Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.';
 const ESV_MAX_CACHED_VERSES = 500;
@@ -32,6 +33,8 @@ export const UNAVAILABLE = [
 let catalog = null; // public-domain translations from data/bibles/index.json
 
 export const IS_FILE = location.protocol === 'file:';
+// Bible files ship inside the app folder (file://) or inside the APK, so reading them never needs internet.
+const LOCAL_FILES = () => IS_FILE || isNative();
 
 export async function loadCatalog(forceNetwork = false) {
   if (catalog && !forceNetwork) return catalog;
@@ -120,7 +123,7 @@ export async function getChapter(trans, b, c) {
   if (stored) return { verses: stored.c[c - 1] || [], source: 'offline', trans };
   const key = `${trans}:${b}`;
   if (memBooks.has(key)) return { verses: memBooks.get(key).c[c - 1] || [], source: 'online', trans };
-  if (!navigator.onLine && !IS_FILE) throw new BibleUnavailableError(t('errNotDownloadedOffline', { t: translationAbbr(trans) }), 'offline');
+  if (!navigator.onLine && !LOCAL_FILES()) throw new BibleUnavailableError(t('errNotDownloadedOffline', { t: translationAbbr(trans) }), 'offline');
   try {
     const data = await fetchBookFile(trans, b);
     remember(key, data);
@@ -267,7 +270,7 @@ export function cancelDownload(trans) { const a = active.get(trans); if (a) a.co
  */
 export async function downloadTranslation(trans, onProgress = () => { }) {
   if (active.has(trans)) return;
-  if (!navigator.onLine && !IS_FILE) throw new Error(t('errOfflineDownload'));
+  if (!navigator.onLine && !LOCAL_FILES()) throw new Error(t('errOfflineDownload'));
   const controller = new AbortController();
   active.set(trans, { controller });
   const rec = (await db.get('translations', trans)) || { id: trans, books: [], bytes: 0 };
@@ -372,7 +375,7 @@ export async function renderDownloads(root) {
       if (s.status === 'complete') actions.append(btn(t('readNow'), { icon: 'book', onClick: () => { location.hash = `#/bible?t=${tr.id}`; } }));
     };
     const start = async () => {
-      if (!navigator.onLine && !IS_FILE) { toast(t('errOfflineDownload'), 'error'); return; }
+      if (!navigator.onLine && !LOCAL_FILES()) { toast(t('errOfflineDownload'), 'error'); return; }
       const p = downloadTranslation(tr.id, ({ done }) => { bar.value = done; label.textContent = `${done}/66 ${t('books')}`; });
       paint();
       try { await p; toast(t('downloadComplete', { t: tr.abbr }), 'success'); }

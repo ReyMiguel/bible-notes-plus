@@ -10,6 +10,7 @@ import { createEditor, applyNoteStyle } from './editor.js';
 import { ensureUnlocked } from './vault-ui.js';
 import { getPrefs, savePrefs, FONTS } from './prefs.js';
 import { go } from './navigation.js';
+import * as native from './native.js';
 
 export const SECURE_CAT = 'confidential';
 const plainCache = new Map(); // decrypted confidential notes (memory only; cleared on lock)
@@ -101,6 +102,16 @@ export async function recentNotes(limit = 4, categoryId = null) {
 /* ------------------------------------------------------------------ */
 /** Print sanitized HTML via the browser's print dialog ("Save as PDF" creates a PDF). */
 export function printDocument(title, html, subtitle = '') {
+  // Android app: WebView has no print dialog, so share a styled HTML file instead (can be opened, printed or saved as PDF).
+  if (native.isNative()) {
+    const esc = (x) => String(x || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const doc = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title>` +
+      `<style>body{font:17px/1.6 Georgia,serif;max-width:760px;margin:24px auto;padding:0 16px;color:#222}h1{font-size:1.8em}blockquote{border-left:4px solid #b98a2e;margin:12px 0;padding:6px 14px;background:#faf5ea}img{max-width:100%}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}.sub,.foot{color:#666;font-size:.9em}</style></head>` +
+      `<body><h1>${esc(title || t('untitled'))}</h1>${subtitle ? `<p class="sub">${esc(subtitle)}</p>` : ''}${sanitizeHTML(html)}<p class="foot">Bible Notes+ · ${esc(fmtDate(Date.now()))}</p></body></html>`;
+    toast(t('sharingAsFile'), 'info');
+    return native.saveFile(`${(title || 'note').slice(0, 60)}.html`, doc, 'text/html', t('printPdf'))
+      .catch((e) => { if (!/cancel/i.test(e?.message || '')) toast(t('errSaveFile') + ' ' + (e?.message || ''), 'error'); });
+  }
   const root = h('div', { id: 'print-root' });
   root.append(h('h1', {}, title || t('untitled')));
   if (subtitle) root.append(h('p', { class: 'print-sub' }, subtitle));
