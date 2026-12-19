@@ -1207,7 +1207,47 @@
         fonts: "Fonts",
         geminiAttribution: "AI features use the Google Gemini API with your own key, under Google\u2019s terms.",
         disclaimer: "Disclaimer",
-        disclaimerText: "AI-generated content may contain mistakes and is not a substitute for Scripture, your pastor, or professional advice. Always check references in the Bible. Browser-based encryption protects stored data but cannot protect a device that is infected or unlocked by someone else."
+        disclaimerText: "AI-generated content may contain mistakes and is not a substitute for Scripture, your pastor, or professional advice. Always check references in the Bible. Browser-based encryption protects stored data but cannot protect a device that is infected or unlocked by someone else.",
+        impTitle: "Import notes from other apps",
+        impButton: "Import notes",
+        impSettingsHelp: "Bring in notes from Google Keep, Word, Notion, Obsidian, Simplenote, or any text, Markdown or HTML file.",
+        impIntro: "Choose the files your other notes app exported. You can pick many files at once, or a whole .zip file.",
+        impHowTitle: "How do I get my notes out of my other app?",
+        impHowKeep: "Go to takeout.google.com, choose only \u201CKeep\u201D, and download the .zip file. Choose that .zip here \u2014 no need to unzip it.",
+        impHowPhone: "Open a note, tap Share or \u22EE \u2192 Share / Export as text (.txt) or as Word. Save the file, then choose it here. You can repeat this for each note.",
+        impHowWord: "Save the document as .docx (Word). In OneNote, use File \u2192 Export \u2192 Word document.",
+        impHowNotion: "In Notion: \u22EF menu \u2192 Export \u2192 \u201CMarkdown & CSV\u201D or \u201CHTML\u201D, then choose the .zip file here.",
+        impHowObsidian: "Your notes are already .md files. Select them (or zip your vault folder) and choose them here.",
+        impHowSimplenote: "Simplenote \u2192 Settings \u2192 Export notes. Choose the .zip (or notes.json) here.",
+        impPrivacy: "Your files are read on this device only. Nothing is uploaded.",
+        impChooseFiles: "Choose files\u2026",
+        impReading: "Reading files\u2026",
+        impPreviewTitle: "Choose notes to import",
+        impSelected: "{n} of {total} notes selected",
+        impSelectAll: "Select all",
+        impSaveInto: "Save into category",
+        impKeepDates: "Keep the original dates",
+        impSkipDup: "Skip notes I already imported",
+        impInclArchived: "Include archived notes",
+        impSkippedN: "{n} file(s) were skipped \u2014 see why",
+        impNothingFound: "No notes were found in these files.",
+        impNoneSelected: "Select at least one note.",
+        impDone: "{n} note(s) imported.",
+        impDupsSkipped: "{n} duplicate(s) skipped.",
+        impLabels: "Labels",
+        impKeepNote: "Keep note",
+        impPlainText: "Text",
+        impSkipTrashed: "in the Trash of the other app",
+        impIsBackup: "This is a Bible Notes+ backup \u2014 use \u201CRestore from backup\u201D instead",
+        impUnknownJson: "not a notes file this app recognizes",
+        impUnsupported: "file type not supported",
+        impErrJson: "the file is damaged (not valid JSON)",
+        impErrZip: "could not open this .zip file",
+        impErrZip64: "this .zip is too large (over 4 GB). Export fewer notes at a time",
+        impErrZipMethod: "this .zip uses an unsupported compression",
+        impErrDocx: "not a valid Word (.docx) file",
+        impErrTooBig: "These files are too large (over 500 MB). Import fewer at a time.",
+        impErrMaxNotes: "only {n} notes can be imported at once"
       };
       tl = {
         developedBy: "Ginawa ni",
@@ -1409,7 +1449,47 @@
         day_wed: "Miy",
         day_thu: "Huw",
         day_fri: "Biy",
-        day_sat: "Sab"
+        day_sat: "Sab",
+        impTitle: "Mag-import ng tala mula sa ibang app",
+        impButton: "Mag-import ng tala",
+        impSettingsHelp: "Kunin ang mga tala mula sa Google Keep, Word, Notion, Obsidian, Simplenote, o anumang text, Markdown o HTML na file.",
+        impIntro: "Piliin ang mga file na in-export ng iyong ibang notes app. Puwedeng pumili ng marami nang sabay, o isang buong .zip file.",
+        impHowTitle: "Paano ko makukuha ang mga tala sa ibang app?",
+        impHowKeep: "Pumunta sa takeout.google.com, piliin lang ang \u201CKeep\u201D, at i-download ang .zip file. Piliin ang .zip dito \u2014 hindi na kailangang i-unzip.",
+        impHowPhone: "Buksan ang tala, pindutin ang Share o \u22EE \u2192 Share / Export bilang text (.txt) o Word. I-save ang file, saka piliin dito. Ulitin para sa bawat tala.",
+        impHowWord: "I-save ang dokumento bilang .docx (Word). Sa OneNote, File \u2192 Export \u2192 Word document.",
+        impHowNotion: "Sa Notion: \u22EF menu \u2192 Export \u2192 \u201CMarkdown & CSV\u201D o \u201CHTML\u201D, saka piliin ang .zip file dito.",
+        impHowObsidian: "Ang mga tala mo ay .md file na. Piliin ang mga ito (o i-zip ang vault folder) at piliin dito.",
+        impHowSimplenote: "Simplenote \u2192 Settings \u2192 Export notes. Piliin ang .zip (o notes.json) dito.",
+        impPrivacy: "Binabasa lang ang mga file sa device na ito. Walang ina-upload.",
+        impChooseFiles: "Pumili ng mga file\u2026",
+        impReading: "Binabasa ang mga file\u2026",
+        impPreviewTitle: "Piliin ang mga tala na i-import",
+        impSelected: "{n} sa {total} tala ang napili",
+        impSelectAll: "Piliin lahat",
+        impSaveInto: "I-save sa kategorya",
+        impKeepDates: "Panatilihin ang orihinal na petsa",
+        impSkipDup: "Laktawan ang mga na-import ko na",
+        impInclArchived: "Isama ang mga naka-archive",
+        impSkippedN: "{n} file ang nilaktawan \u2014 tingnan kung bakit",
+        impNothingFound: "Walang nahanap na tala sa mga file na ito.",
+        impNoneSelected: "Pumili ng kahit isang tala.",
+        impDone: "{n} tala ang na-import.",
+        impDupsSkipped: "{n} doble ang nilaktawan.",
+        impLabels: "Mga label",
+        impKeepNote: "Tala sa Keep",
+        impPlainText: "Text",
+        impSkipTrashed: "nasa Basurahan ng ibang app",
+        impIsBackup: "Backup ito ng Bible Notes+ \u2014 gamitin ang \u201CIbalik mula sa backup\u201D",
+        impUnknownJson: "hindi kilalang uri ng notes file",
+        impUnsupported: "hindi suportado ang uri ng file",
+        impErrJson: "sira ang file (hindi valid na JSON)",
+        impErrZip: "hindi mabuksan ang .zip file",
+        impErrZip64: "masyadong malaki ang .zip (higit 4 GB). Mag-export ng mas kaunti",
+        impErrZipMethod: "hindi suportado ang compression ng .zip na ito",
+        impErrDocx: "hindi valid na Word (.docx) file",
+        impErrTooBig: "Masyadong malaki ang mga file (higit 500 MB). Mag-import ng mas kaunti.",
+        impErrMaxNotes: "{n} tala lang ang puwedeng i-import nang sabay"
       };
       dicts = { en, tl };
       lang = "en";
@@ -4087,6 +4167,553 @@ If you lose BOTH your PIN/password AND this code, your confidential notes cannot
     }
   });
 
+  // js/importer.js
+  async function readZip(blob) {
+    const size = blob.size;
+    const tailLen = Math.min(size, 65557);
+    const tail = new DataView(await blob.slice(size - tailLen).arrayBuffer());
+    let eocd = -1;
+    for (let i = tailLen - 22; i >= 0; i--) if (tail.getUint32(i, true) === 101010256) {
+      eocd = i;
+      break;
+    }
+    if (eocd < 0) throw new Error(t("impErrZip"));
+    const count2 = tail.getUint16(eocd + 10, true);
+    const cdSize = tail.getUint32(eocd + 12, true);
+    const cdOffset = tail.getUint32(eocd + 16, true);
+    if (cdOffset === 4294967295 || count2 === 65535) throw new Error(t("impErrZip64"));
+    const cd = new DataView(await blob.slice(cdOffset, cdOffset + cdSize).arrayBuffer());
+    const dec2 = new TextDecoder();
+    const entries = [];
+    let p = 0;
+    for (let n = 0; n < count2 && p + 46 <= cd.byteLength; n++) {
+      if (cd.getUint32(p, true) !== 33639248) break;
+      const method = cd.getUint16(p + 10, true);
+      const compSize = cd.getUint32(p + 20, true);
+      const uncompSize = cd.getUint32(p + 24, true);
+      const nameLen = cd.getUint16(p + 28, true), extraLen = cd.getUint16(p + 30, true), commentLen = cd.getUint16(p + 32, true);
+      const localOffset = cd.getUint32(p + 42, true);
+      const name = dec2.decode(new Uint8Array(cd.buffer, cd.byteOffset + p + 46, nameLen));
+      p += 46 + nameLen + extraLen + commentLen;
+      if (name.endsWith("/")) continue;
+      entries.push({
+        name,
+        size: uncompSize,
+        async blob() {
+          const lh = new DataView(await blob.slice(localOffset, localOffset + 30).arrayBuffer());
+          if (lh.getUint32(0, true) !== 67324752) throw new Error(t("impErrZip"));
+          const start = localOffset + 30 + lh.getUint16(26, true) + lh.getUint16(28, true);
+          const raw = blob.slice(start, start + compSize);
+          if (method === 0) return raw;
+          if (method !== 8) throw new Error(t("impErrZipMethod"));
+          return new Response(raw.stream().pipeThrough(new DecompressionStream("deflate-raw"))).blob();
+        },
+        async text() {
+          return (await this.blob()).text();
+        }
+      });
+    }
+    return entries;
+  }
+  function textToHtml(text) {
+    return String(text).replace(/\r\n?/g, "\n").split(/\n{2,}/).map((par) => `<p>${esc(par).replace(/\n/g, "<br>")}</p>`).join("");
+  }
+  function stripFrontmatter(md) {
+    const m = /^---\s*\n([\s\S]*?)\n---\s*\n?/.exec(md);
+    if (!m) return { body: md, meta: {} };
+    const meta = {};
+    for (const line of m[1].split("\n")) {
+      const kv = /^(\w[\w-]*):\s*(.*)$/.exec(line);
+      if (kv) meta[kv[1].toLowerCase()] = kv[2].replace(/^["']|["']$/g, "");
+    }
+    return { body: md.slice(m[0].length), meta };
+  }
+  function markdownToHtml(md) {
+    const div = document.createElement("div");
+    div.append(renderMarkdown(md));
+    for (const ul of div.querySelectorAll("ul")) {
+      const items = [...ul.children];
+      if (items.length && items.every((li) => /^\[( |x|X)\]\s?/.test(li.textContent))) {
+        ul.className = "checklist";
+        for (const li of items) {
+          const done = /^\[(x|X)\]/.test(li.textContent);
+          const first = li.firstChild;
+          if (first && first.nodeType === 3) first.textContent = first.textContent.replace(/^\[( |x|X)\]\s?/, "");
+          li.dataset.checked = done ? "1" : "0";
+          if (done) li.classList.add("checked");
+        }
+      }
+    }
+    return div.innerHTML;
+  }
+  function titleFromText(text, fallback) {
+    const first = String(text).split("\n").map((s) => s.trim()).find(Boolean) || "";
+    return first.length && first.length <= 90 ? first.replace(/^#+\s*/, "") : fallback;
+  }
+  function fromText(name, text, mtime) {
+    const title = cleanTitle(name);
+    return { title, html: textToHtml(text), createdAt: mtime, updatedAt: mtime, source: "text" };
+  }
+  function fromMarkdown(name, md, mtime) {
+    const { body, meta } = stripFrontmatter(md);
+    let content = body;
+    let title = meta.title || cleanTitle(name);
+    const h1 = /^#\s+(.+)\n?/.exec(content.trimStart());
+    if (h1 && !meta.title) {
+      title = h1[1].trim();
+      content = content.trimStart().slice(h1[0].length);
+    }
+    const created = Date.parse(meta.created || meta.date || "") || mtime;
+    return { title, html: markdownToHtml(content), createdAt: created, updatedAt: mtime, source: "markdown" };
+  }
+  async function fromHtml(name, html, mtime, findFile) {
+    const doc = new DOMParser().parseFromString(sanitizeForParse(html), "text/html");
+    let title = doc.querySelector("title")?.textContent?.trim() || "";
+    const h1 = doc.body.querySelector("h1");
+    if (!title && h1) title = h1.textContent.trim();
+    if (h1 && h1.textContent.trim() === title) h1.remove();
+    for (const img of doc.body.querySelectorAll("img")) {
+      const src = img.getAttribute("src") || "";
+      if (/^(data:|https:)/i.test(src)) continue;
+      let rel = src;
+      try {
+        rel = decodeURIComponent(src);
+      } catch {
+      }
+      const f = findFile && findFile(rel);
+      const data = f ? await imageToDataUrl(await f.blob()) : null;
+      if (data) img.setAttribute("src", data);
+      else img.remove();
+    }
+    return { title: title || cleanTitle(name), html: sanitizeHTML(doc.body.innerHTML), createdAt: mtime, updatedAt: mtime, source: "html" };
+  }
+  async function fromDocx(name, blob, mtime) {
+    const entries = await readZip(blob);
+    const docEntry = entries.find((e) => e.name === "word/document.xml");
+    if (!docEntry) throw new Error(t("impErrDocx"));
+    const xml = new DOMParser().parseFromString(await docEntry.text(), "application/xml");
+    const W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+    const kids = (el, local) => [...el.childNodes].filter((n) => n.namespaceURI === W && n.localName === local);
+    const kid = (el, local) => kids(el, local)[0];
+    const on = (rPr, local) => {
+      const e = rPr && kid(rPr, local);
+      return !!e && e.getAttributeNS(W, "val") !== "false" && e.getAttributeNS(W, "val") !== "0";
+    };
+    let title = "";
+    const runHtml = (r) => {
+      let txt = "";
+      for (const n of r.childNodes) {
+        if (n.namespaceURI !== W) continue;
+        if (n.localName === "t") txt += esc(n.textContent);
+        else if (n.localName === "tab") txt += " ";
+        else if (n.localName === "br") txt += "<br>";
+      }
+      if (!txt) return "";
+      const rPr = kid(r, "rPr");
+      if (on(rPr, "b")) txt = `<b>${txt}</b>`;
+      if (on(rPr, "i")) txt = `<i>${txt}</i>`;
+      if (rPr && kid(rPr, "u") && kid(rPr, "u").getAttributeNS(W, "val") !== "none") txt = `<u>${txt}</u>`;
+      if (on(rPr, "strike")) txt = `<s>${txt}</s>`;
+      return txt;
+    };
+    const paraHtml = (p) => {
+      let inner = "";
+      for (const n of p.childNodes) {
+        if (n.namespaceURI !== W) continue;
+        if (n.localName === "r") inner += runHtml(n);
+        else if (n.localName === "hyperlink") for (const r of kids(n, "r")) inner += runHtml(r);
+      }
+      const pPr = kid(p, "pPr");
+      const style = pPr && kid(pPr, "pStyle") ? kid(pPr, "pStyle").getAttributeNS(W, "val") : "";
+      const list = pPr && kid(pPr, "numPr");
+      return { inner, style, list: !!list };
+    };
+    const out = [];
+    let inList = false;
+    const body = xml.getElementsByTagNameNS(W, "body")[0];
+    for (const node of body ? body.childNodes : []) {
+      if (node.namespaceURI !== W) continue;
+      if (node.localName === "p") {
+        const { inner, style, list } = paraHtml(node);
+        if (list) {
+          if (!inList) {
+            out.push("<ul>");
+            inList = true;
+          }
+          out.push(`<li>${inner}</li>`);
+          continue;
+        }
+        if (inList) {
+          out.push("</ul>");
+          inList = false;
+        }
+        if (/^Title$/i.test(style) && !title) {
+          title = node.textContent.trim();
+          continue;
+        }
+        const hm = /^Heading([1-3])$/i.exec(style);
+        if (hm) out.push(`<h${+hm[1] + 1}>${inner}</h${+hm[1] + 1}>`);
+        else if (/Quote/i.test(style)) out.push(`<blockquote><p>${inner}</p></blockquote>`);
+        else out.push(`<p>${inner || "<br>"}</p>`);
+      } else if (node.localName === "tbl") {
+        if (inList) {
+          out.push("</ul>");
+          inList = false;
+        }
+        out.push('<table class="note-table"><tbody>');
+        for (const tr of kids(node, "tr")) {
+          out.push("<tr>");
+          for (const tc of kids(tr, "tc")) out.push(`<td>${kids(tc, "p").map((p) => paraHtml(p).inner).join("<br>")}</td>`);
+          out.push("</tr>");
+        }
+        out.push("</tbody></table>");
+      }
+    }
+    if (inList) out.push("</ul>");
+    const coreEntry = entries.find((e) => e.name === "docProps/core.xml");
+    let created = mtime;
+    if (coreEntry) {
+      const core = await coreEntry.text();
+      const m = /<dcterms:created[^>]*>([^<]+)</.exec(core);
+      if (m && Date.parse(m[1])) created = Date.parse(m[1]);
+      const tm = /<dc:title>([^<]*)</.exec(core);
+      if (!title && tm && tm[1].trim()) title = tm[1].trim();
+    }
+    return { title: title || cleanTitle(name), html: sanitizeHTML(out.join("")), createdAt: created, updatedAt: mtime, source: "word" };
+  }
+  function isKeepJson(o) {
+    return o && typeof o === "object" && ("textContent" in o || "listContent" in o || "textContentHtml" in o) && ("userEditedTimestampUsec" in o || "createdTimestampUsec" in o || "isTrashed" in o);
+  }
+  async function fromKeep(o, findFile) {
+    let html = "";
+    if (o.textContentHtml) html = sanitizeHTML(o.textContentHtml);
+    else if (o.textContent) html = textToHtml(o.textContent);
+    if (Array.isArray(o.listContent) && o.listContent.length) {
+      html += '<ul class="checklist">' + o.listContent.map((i) => `<li data-checked="${i.isChecked ? 1 : 0}"${i.isChecked ? ' class="checked"' : ""}>${esc(i.text)}</li>`).join("") + "</ul>";
+    }
+    for (const a of o.attachments || []) {
+      const f = findFile && findFile(a.filePath);
+      if (f && /^image\//.test(a.mimetype || "")) {
+        const data = await imageToDataUrl(await f.blob());
+        if (data) html += `<p><img src="${data}" alt="${esc(a.filePath)}"></p>`;
+      }
+    }
+    if (Array.isArray(o.annotations)) {
+      for (const an of o.annotations) if (an.url && /^https?:/i.test(an.url)) html += `<p><a href="${esc(an.url)}">${esc(an.title || an.url)}</a></p>`;
+    }
+    if (Array.isArray(o.labels) && o.labels.length) html += `<p><small>${esc(t("impLabels"))}: ${o.labels.map((l) => esc(l.name)).join(", ")}</small></p>`;
+    const us = (v) => v ? Math.round(Number(v) / 1e3) : void 0;
+    return {
+      title: (o.title || "").trim() || titleFromText(o.textContent || "", t("impKeepNote")),
+      html,
+      createdAt: us(o.createdTimestampUsec) || us(o.userEditedTimestampUsec),
+      updatedAt: us(o.userEditedTimestampUsec),
+      pinned: !!o.isPinned,
+      archived: !!o.isArchived,
+      trashed: !!o.isTrashed,
+      source: "keep"
+    };
+  }
+  function isSimplenote(o) {
+    return o && typeof o === "object" && Array.isArray(o.activeNotes);
+  }
+  function fromSimplenote(o) {
+    return o.activeNotes.map((n) => {
+      const content = String(n.content || "");
+      const lines = content.replace(/\r\n?/g, "\n").split("\n");
+      const title = (lines[0] || "").trim().slice(0, 120) || t("untitled");
+      const rest = lines.slice(1).join("\n").replace(/^\n+/, "");
+      const html = (n.markdown ? markdownToHtml(rest) : textToHtml(rest)) + (n.tags?.length ? `<p><small>${esc(t("impLabels"))}: ${n.tags.map(esc).join(", ")}</small></p>` : "");
+      return { title, html, createdAt: Date.parse(n.creationDate) || void 0, updatedAt: Date.parse(n.lastModified) || void 0, pinned: !!n.pinned, source: "simplenote" };
+    });
+  }
+  async function imageToDataUrl(blob, maxDim = 1200) {
+    if (blob.size > 15 * 1024 * 1024) return null;
+    try {
+      const bmp = await createImageBitmap(blob);
+      const scale = Math.min(1, maxDim / Math.max(bmp.width, bmp.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(bmp.width * scale);
+      c.height = Math.round(bmp.height * scale);
+      c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+      return c.toDataURL("image/jpeg", 0.82);
+    } catch {
+      return null;
+    }
+  }
+  async function parseFiles(files, onProgress = () => {
+  }) {
+    const notes = [], skipped = [];
+    let total = 0;
+    for (const f of files) total += f.size;
+    if (total > MAX_TOTAL_BYTES) throw new Error(t("impErrTooBig"));
+    const vfiles = [];
+    const addZip = async (zipBlob, prefix, mtime, depth) => {
+      for (const e of await readZip(zipBlob)) {
+        const name = prefix + e.name;
+        if (ZIP_EXT.test(e.name) && depth < 2) {
+          await addZip(await e.blob(), name.replace(/\.zip$/i, "") + "/", mtime, depth + 1);
+          continue;
+        }
+        vfiles.push({ name, size: e.size, mtime, blob: () => e.blob(), text: () => e.text() });
+      }
+    };
+    for (const f of files) {
+      if (ZIP_EXT.test(f.name)) {
+        try {
+          await addZip(f, "", f.lastModified, 0);
+        } catch (e) {
+          skipped.push({ name: f.name, reason: e.message });
+        }
+      } else vfiles.push({ name: f.name, size: f.size, mtime: f.lastModified, blob: async () => f, text: () => f.text() });
+    }
+    const byPath = new Map(vfiles.map((v) => [v.name, v]));
+    const findNear = (from) => (fileName) => {
+      if (!fileName) return null;
+      const dir = from.includes("/") ? from.slice(0, from.lastIndexOf("/") + 1) : "";
+      return byPath.get(dir + fileName) || byPath.get(fileName) || vfiles.find((v) => baseName(v.name) === baseName(fileName)) || null;
+    };
+    const keepJsonBases = /* @__PURE__ */ new Set();
+    for (const v of vfiles) if (JSON_EXT.test(v.name) && /keep\//i.test(v.name)) keepJsonBases.add(v.name.replace(/\.json$/i, ""));
+    let done = 0;
+    for (const v of vfiles) {
+      onProgress(++done, vfiles.length);
+      if (notes.length >= MAX_NOTES) {
+        skipped.push({ name: v.name, reason: t("impErrMaxNotes", { n: MAX_NOTES }) });
+        break;
+      }
+      const name = v.name;
+      if (/(^|\/)(__MACOSX|\.)/.test(name)) continue;
+      try {
+        if (JSON_EXT.test(name)) {
+          let o;
+          try {
+            o = JSON.parse(await v.text());
+          } catch {
+            skipped.push({ name, reason: t("impErrJson") });
+            continue;
+          }
+          if (isKeepJson(o)) {
+            const n = await fromKeep(o, findNear(name));
+            if (n.trashed) {
+              skipped.push({ name: n.title, reason: t("impSkipTrashed") });
+              continue;
+            }
+            notes.push(n);
+          } else if (isSimplenote(o)) notes.push(...fromSimplenote(o));
+          else if (o && o.format === "bible-notes-plus-backup") skipped.push({ name, reason: t("impIsBackup") });
+          else skipped.push({ name, reason: t("impUnknownJson") });
+        } else if (HTML_EXT.test(name)) {
+          if (keepJsonBases.has(name.replace(/\.html?$/i, ""))) continue;
+          if (/archive_browser\.html$/i.test(name)) continue;
+          notes.push(await fromHtml(name, await v.text(), v.mtime, findNear(name)));
+        } else if (MD_EXT.test(name)) notes.push(fromMarkdown(name, await v.text(), v.mtime));
+        else if (TEXT_EXT.test(name)) {
+          if (/Labels\.txt$/i.test(name)) continue;
+          notes.push(fromText(name, await v.text(), v.mtime));
+        } else if (DOCX_EXT.test(name)) notes.push(await fromDocx(name, await v.blob(), v.mtime));
+        else if (IMG_EXT.test(name)) continue;
+        else skipped.push({ name, reason: t("impUnsupported") });
+      } catch (e) {
+        skipped.push({ name, reason: e.message || String(e) });
+      }
+    }
+    return { notes: notes.filter((n) => (n.title || "").trim() || (n.html || "").replace(/<[^>]+>/g, "").trim()), skipped };
+  }
+  function fingerprint(n) {
+    const s = (n.title || "") + "\0" + (n.html || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    let h1 = 2166136261, h2 = 0;
+    for (let i = 0; i < s.length; i++) {
+      const c = s.charCodeAt(i);
+      h1 = Math.imul(h1 ^ c, 16777619);
+      h2 = h2 * 31 + c | 0;
+    }
+    return (h1 >>> 0).toString(36) + "-" + (h2 >>> 0).toString(36) + "-" + s.length.toString(36);
+  }
+  async function importNotes(items, { categoryId, keepDates = true, skipDuplicates = true }) {
+    const existing = new Set((await allNoteRecords()).map((r) => r.importKey).filter(Boolean));
+    let added = 0, dups = 0;
+    for (const n of items) {
+      const key = fingerprint(n);
+      if (skipDuplicates && existing.has(key)) {
+        dups++;
+        continue;
+      }
+      const now = Date.now();
+      await saveNote({
+        id: uid(),
+        title: n.title,
+        html: n.html,
+        categoryId,
+        style: {},
+        createdAt: keepDates && n.createdAt ? n.createdAt : now,
+        updatedAt: keepDates && n.updatedAt ? n.updatedAt : now,
+        pinned: n.pinned,
+        archived: n.archived,
+        source: "import:" + (n.source || "file"),
+        importKey: categoryId === SECURE_CAT ? null : key
+      }, { keepUpdatedAt: keepDates });
+      existing.add(key);
+      added++;
+    }
+    return { added, dups };
+  }
+  function openImportDialog(onDone) {
+    const input = h("input", { type: "file", multiple: true, accept: ".zip,.json,.txt,.md,.markdown,.html,.htm,.docx", class: "sr-only", id: "imp-files" });
+    const status = h("div", { class: "stack-sm", "aria-live": "polite" });
+    const body = h(
+      "div",
+      { class: "stack" },
+      h("p", {}, t("impIntro")),
+      h(
+        "details",
+        { class: "imp-howto" },
+        h("summary", {}, t("impHowTitle")),
+        h("dl", { class: "meta-list imp-list" }, HOWTO.map(([app, key]) => [h("dt", {}, app), h("dd", {}, t(key))]).flat())
+      ),
+      h("p", { class: "muted small" }, t("impPrivacy")),
+      input,
+      h("label", { for: "imp-files", class: "btn btn-primary imp-pick" }, icon("upload"), h("span", { class: "btn-label" }, t("impChooseFiles"))),
+      status
+    );
+    const m = modal({ title: t("impTitle"), body, wide: true });
+    input.addEventListener("change", async () => {
+      const files = [...input.files];
+      if (!files.length) return;
+      clear(status).append(h("p", { class: "typing" }, h("span", { class: "spinner", "aria-hidden": "true" }), t("impReading")));
+      try {
+        const res = await parseFiles(files, (d, tot) => {
+          const el = status.querySelector(".typing");
+          if (el) el.lastChild.textContent = `${t("impReading")} ${d}/${tot}`;
+        });
+        m.close("next");
+        previewDialog(res, onDone);
+      } catch (e) {
+        clear(status).append(h("p", { class: "error-text" }, e.message || String(e)));
+      }
+    });
+  }
+  async function previewDialog({ notes, skipped }, onDone) {
+    if (!notes.length) {
+      await alertDialog(t("impNothingFound") + (skipped.length ? "\n\n" + skipped.slice(0, 12).map((s) => `\u2022 ${s.name}: ${s.reason}`).join("\n") : ""), t("impTitle"));
+      return;
+    }
+    const cats = await listCategories();
+    const catSel = h("select", { "aria-label": t("category") }, cats.map((c) => h("option", { value: c.id, selected: c.id === "personal" }, `${c.emoji} ${categoryName(c)}`)));
+    const keepDates = h("input", { type: "checkbox", checked: true });
+    const skipDup = h("input", { type: "checkbox", checked: true });
+    const inclArchived = h("input", { type: "checkbox", checked: true });
+    const hasArchived = notes.some((n) => n.archived);
+    const checks = notes.map(() => h("input", { type: "checkbox", checked: true }));
+    const countEl = h("strong", {});
+    const updateCount = () => {
+      countEl.textContent = t("impSelected", { n: checks.filter((c) => c.checked).length, total: notes.length });
+    };
+    checks.forEach((c) => c.addEventListener("change", updateCount));
+    updateCount();
+    const src = (s) => ({ keep: "Google Keep", simplenote: "Simplenote", word: "Word", markdown: "Markdown", html: "HTML", text: t("impPlainText") })[s] || s;
+    const list = h("ul", { class: "imp-preview" }, notes.map((n, i) => h("li", {}, h(
+      "label",
+      { class: "check-row" },
+      checks[i],
+      h("span", {}, h("strong", {}, n.title || t("untitled")), h("small", { class: "muted" }, ` \xB7 ${src(n.source)}${n.pinned ? " \xB7 " + t("pinned") : ""}${n.archived ? " \xB7 " + t("viewArchived") : ""}${n.createdAt ? " \xB7 " + new Date(n.createdAt).toLocaleDateString() : ""}`))
+    ))));
+    const body = h(
+      "div",
+      { class: "stack" },
+      h("p", {}, countEl),
+      h(
+        "div",
+        { class: "row wrap gap-sm" },
+        btn(t("impSelectAll"), { small: true, onClick: () => {
+          checks.forEach((c) => {
+            c.checked = true;
+          });
+          updateCount();
+        } }),
+        btn(t("selectNone"), { small: true, onClick: () => {
+          checks.forEach((c) => {
+            c.checked = false;
+          });
+          updateCount();
+        } })
+      ),
+      list,
+      h("label", { class: "field" }, h("span", {}, t("impSaveInto")), catSel),
+      h("label", { class: "check-row" }, keepDates, h("span", {}, t("impKeepDates"))),
+      h("label", { class: "check-row" }, skipDup, h("span", {}, t("impSkipDup"))),
+      hasArchived ? h("label", { class: "check-row" }, inclArchived, h("span", {}, t("impInclArchived"))) : null,
+      skipped.length ? h(
+        "details",
+        {},
+        h("summary", {}, t("impSkippedN", { n: skipped.length })),
+        h("ul", { class: "plain-list small" }, skipped.slice(0, 200).map((s) => h("li", {}, h("strong", {}, s.name), ": ", s.reason)))
+      ) : null
+    );
+    modal({
+      title: t("impPreviewTitle"),
+      body,
+      wide: true,
+      actions: [{ label: t("cancel"), value: null }, {
+        label: t("import"),
+        kind: "primary",
+        icon: "download",
+        onClick: async () => {
+          let items = notes.filter((_, i) => checks[i].checked);
+          if (!inclArchived.checked) items = items.filter((n) => !n.archived);
+          if (!items.length) {
+            toast(t("impNoneSelected"), "error");
+            return false;
+          }
+          if (catSel.value === SECURE_CAT && !await ensureUnlocked()) return false;
+          try {
+            const r = await importNotes(items, { categoryId: catSel.value, keepDates: keepDates.checked, skipDuplicates: skipDup.checked });
+            toast(t("impDone", { n: r.added }) + (r.dups ? " " + t("impDupsSkipped", { n: r.dups }) : ""), "success", 6e3);
+            onDone && onDone(r);
+          } catch (e) {
+            alertDialog(`${t("importFailed")}: ${e.message}`);
+            return false;
+          }
+        }
+      }]
+    });
+  }
+  var MAX_TOTAL_BYTES, MAX_NOTES, TEXT_EXT, MD_EXT, HTML_EXT, DOCX_EXT, JSON_EXT, ZIP_EXT, IMG_EXT, esc, baseName, stripExt, cleanTitle, sanitizeForParse, HOWTO;
+  var init_importer = __esm({
+    "js/importer.js"() {
+      init_utils();
+      init_icons();
+      init_i18n();
+      init_sanitize();
+      init_markdown();
+      init_categories();
+      init_notes();
+      init_vault_ui();
+      MAX_TOTAL_BYTES = 500 * 1024 * 1024;
+      MAX_NOTES = 5e3;
+      TEXT_EXT = /\.(txt|text)$/i;
+      MD_EXT = /\.(md|markdown)$/i;
+      HTML_EXT = /\.html?$/i;
+      DOCX_EXT = /\.docx$/i;
+      JSON_EXT = /\.json$/i;
+      ZIP_EXT = /\.zip$/i;
+      IMG_EXT = /\.(png|jpe?g|gif|webp)$/i;
+      esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+      baseName = (p) => p.split("/").pop();
+      stripExt = (n) => n.replace(/\.[^.]+$/, "");
+      cleanTitle = (name) => stripExt(baseName(name)).replace(/\s+[0-9a-f]{32}$/i, "").replace(/_/g, " ").trim() || t("untitled");
+      sanitizeForParse = (html) => String(html).replace(/<script[\s\S]*?<\/script>/gi, "").replace(/\s+on[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "");
+      HOWTO = [
+        ["Google Keep", "impHowKeep"],
+        ["Xiaomi Notes / Samsung Notes / ColorNote", "impHowPhone"],
+        ["Microsoft Word / OneNote", "impHowWord"],
+        ["Notion", "impHowNotion"],
+        ["Obsidian", "impHowObsidian"],
+        ["Simplenote", "impHowSimplenote"]
+      ];
+    }
+  });
+
   // js/ai.js
   var ai_exports = {};
   __export(ai_exports, {
@@ -4777,19 +5404,20 @@ ${m.text}`;
   async function getNote(id) {
     return openRecord(await get("notes", id));
   }
-  function saveNote(note) {
+  function saveNote(note, { keepUpdatedAt = false } = {}) {
     const now = Date.now();
     const base = {
       id: note.id,
       categoryId: note.categoryId || "personal",
       createdAt: note.createdAt || now,
-      updatedAt: now,
+      updatedAt: keepUpdatedAt && note.updatedAt ? note.updatedAt : now,
       pinned: !!note.pinned,
       favorite: !!note.favorite,
       archived: !!note.archived,
       deletedAt: note.deletedAt || null,
       source: note.source || null,
-      day: note.day || dayKey(new Date(note.createdAt || now))
+      day: note.day || dayKey(new Date(note.createdAt || now)),
+      importKey: importKeyOf(note)
     };
     const content = { title: (note.title || "").slice(0, 300), html: sanitizeHTML(note.html || ""), style: note.style || {} };
     if (base.categoryId === SECURE_CAT) {
@@ -4841,8 +5469,8 @@ ${m.text}`;
   }
   function printDocument(title, html, subtitle = "") {
     if (isNative()) {
-      const esc = (x) => String(x || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-      const doc = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>body{font:17px/1.6 Georgia,serif;max-width:760px;margin:24px auto;padding:0 16px;color:#222}h1{font-size:1.8em}blockquote{border-left:4px solid #b98a2e;margin:12px 0;padding:6px 14px;background:#faf5ea}img{max-width:100%}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}.sub,.foot{color:#666;font-size:.9em}</style></head><body><h1>${esc(title || t("untitled"))}</h1>${subtitle ? `<p class="sub">${esc(subtitle)}</p>` : ""}${sanitizeHTML(html)}<p class="foot">Bible Notes+ \xB7 ${esc(fmtDate(Date.now()))}</p></body></html>`;
+      const esc2 = (x) => String(x || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+      const doc = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc2(title)}</title><style>body{font:17px/1.6 Georgia,serif;max-width:760px;margin:24px auto;padding:0 16px;color:#222}h1{font-size:1.8em}blockquote{border-left:4px solid #b98a2e;margin:12px 0;padding:6px 14px;background:#faf5ea}img{max-width:100%}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}.sub,.foot{color:#666;font-size:.9em}</style></head><body><h1>${esc2(title || t("untitled"))}</h1>${subtitle ? `<p class="sub">${esc2(subtitle)}</p>` : ""}${sanitizeHTML(html)}<p class="foot">Bible Notes+ \xB7 ${esc2(fmtDate(Date.now()))}</p></body></html>`;
       toast(t("sharingAsFile"), "info");
       return saveFile(`${(title || "note").slice(0, 60)}.html`, doc, "text/html", t("printPdf")).catch((e) => {
         if (!/cancel/i.test(e?.message || "")) toast(t("errSaveFile") + " " + (e?.message || ""), "error");
@@ -4907,6 +5535,7 @@ ${m.text}`;
         { class: "toolbar-row" },
         btn(lessonsOnly ? t("newLesson") : t("newNote"), { icon: "plus", kind: "primary", onClick: newNote }),
         lessonsOnly ? btn(t("createLessonWithAI"), { icon: "ai", onClick: () => go("#/ai?mode=sermon") }) : btn(t("manageCategories"), { icon: "tag", onClick: () => openCategoryManager(() => go(location.hash)) }),
+        lessonsOnly ? null : btn(t("impButton"), { icon: "upload", onClick: () => openImportDialog(() => go("#/notes")) }),
         btn(t("notesCalendar"), { icon: "calendar", onClick: () => go("#/calendar") })
       ),
       h(
@@ -5368,7 +5997,7 @@ ${m.text}`;
     draw();
     showDay(dayKey());
   }
-  var SECURE_CAT, plainCache, trashNote, restoreNote, archiveNote;
+  var SECURE_CAT, plainCache, importKeyOf, trashNote, restoreNote, archiveNote;
   var init_notes = __esm({
     "js/notes.js"() {
       init_database();
@@ -5383,9 +6012,11 @@ ${m.text}`;
       init_prefs();
       init_navigation();
       init_native();
+      init_importer();
       SECURE_CAT = "confidential";
       plainCache = /* @__PURE__ */ new Map();
       events.addEventListener("locked", () => plainCache.clear());
+      importKeyOf = (note) => note.categoryId === SECURE_CAT ? null : note.importKey || null;
       trashNote = (id) => patchRecord(id, { deletedAt: Date.now(), pinned: false });
       restoreNote = (id) => patchRecord(id, { deletedAt: null });
       archiveNote = (id, archived = true) => patchRecord(id, { archived });
@@ -6671,7 +7302,7 @@ ${m.text}`;
   init_prefs();
   var BACKUP_FORMAT = "bible-notes-plus-backup";
   var BACKUP_VERSION = 1;
-  var APP_VERSION = "1.1.0";
+  var APP_VERSION = "1.2.0";
   var DATA_STORES = ["notes", "categories", "bookmarks", "highlights", "history", "progress", "conversations", "plans", "reminders"];
   async function collectBackup({ includeKeys = false } = {}) {
     const data = {};
@@ -6985,6 +7616,7 @@ ${m.text}`;
   }
 
   // js/settings.js
+  init_importer();
   init_navigation();
   init_developer();
   var SECTIONS = [
@@ -7410,6 +8042,11 @@ ${m.text}`;
         t("backupRestore"),
         h("p", {}, last ? t("lastBackup", { d: fmtDate(last) }) : t("neverBackedUp")),
         h("div", { class: "row wrap gap" }, btn(t("exportBackup"), { icon: "download", kind: "primary", onClick: exportDialog }), btn(t("restoreBackup"), { icon: "upload", onClick: () => importBackupFlow(() => go("#/settings?s=storage")) }))
+      ),
+      card(
+        t("impTitle"),
+        h("p", {}, t("impSettingsHelp")),
+        h("div", { class: "row wrap gap" }, btn(t("impButton"), { icon: "upload", kind: "primary", onClick: () => openImportDialog(() => go("#/notes")) }))
       ),
       card(
         t("downloadedTranslations"),

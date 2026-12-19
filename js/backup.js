@@ -9,7 +9,7 @@ import { syncNativeReminders } from './reminders.js';
 
 export const BACKUP_FORMAT = 'bible-notes-plus-backup';
 export const BACKUP_VERSION = 1;
-export const APP_VERSION = '1.1.0';
+export const APP_VERSION = '1.2.0';
 const DATA_STORES = ['notes', 'categories', 'bookmarks', 'highlights', 'history', 'progress', 'conversations', 'plans', 'reminders'];
 
 /** Gather all user data. Confidential notes stay encrypted (vault metadata travels with them). */

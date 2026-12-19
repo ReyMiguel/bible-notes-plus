@@ -367,3 +367,14 @@ details summary { cursor: pointer; font-weight: 700; min-height: 40px; display: 
   #print-root table { border-collapse: collapse; } #print-root td, #print-root th { border: 1px solid #999; padding: 4pt 6pt; }
   @page { margin: 18mm; }
 }
+
+/* Import notes from other apps */
+.imp-preview { list-style: none; margin: 0; padding: 4px; max-height: 42vh; overflow-y: auto; border: 1px solid var(--border); border-radius: var(--radius, 12px); background: var(--card); }
+.imp-preview li { padding: 6px 8px; border-bottom: 1px solid var(--border); }
+.imp-preview li:last-child { border-bottom: 0; }
+.imp-preview .check-row { align-items: flex-start; }
+.imp-preview strong { overflow-wrap: anywhere; }
+.imp-pick { align-self: flex-start; cursor: pointer; }
+.imp-howto summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
+.imp-list dt { font-weight: 700; margin-top: .6em; }
+.imp-list dd { margin: .2em 0 0; }

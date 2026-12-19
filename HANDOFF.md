@@ -1,6 +1,6 @@
 # HANDOFF — Bible Notes+
 
-_Last updated: 2026-12-19 00:30 (Asia/Manila), v1.1.0_
+_Last updated: 2026-12-19 01:45 (Asia/Manila), v1.2.0_
 
 ## Objective
 Build **Bible Notes+**, a complete, installable, offline-capable PWA, per the 21-section specification. It uses vanilla HTML/CSS/JS, IndexedDB, Web Crypto and Gemini, with no frameworks and no backend. Then help the user publish it to GitHub using the Git command line.
@@ -18,6 +18,30 @@ Build **Bible Notes+**, a complete, installable, offline-capable PWA, per the 21
 - "Both" PIN + password means **both are required** to unlock.
 - Default categories (Personal, Confidential, Bible Lessons) can be renamed and reordered but **not deleted** (Confidential is tied to encryption, Lessons to its own page).
 - Under "No lock", notes are still AES-encrypted, with a non-extractable device key. Backups of such notes require a backup password.
+
+## Session 6 — Import notes from other apps (v1.2.0)
+User's request: "there should be an import feature where the user can import the notes from other notes app". Choices: Google Keep, plain text / Markdown / Word, and other apps (Notion, Obsidian, Simplenote, HTML). The user chooses the category each time.
+Done:
+- New `js/importer.js` (runs fully on the device, nothing uploaded):
+  - A small ZIP reader (stored + deflate through the browser's `DecompressionStream('deflate-raw')`) that also opens zips inside zips (Notion).
+  - Converters:
+    - **Google Keep Takeout** `.json`: title, text, checklists → app checklists, pinned, archived, labels, links, photos embedded as JPEG; trashed notes skipped; the duplicate `.html` copies and `Labels.txt` are ignored.
+    - **Simplenote** `notes.json`: first line becomes the title, tags, pinned, dates.
+    - **Word `.docx`**: Title/Heading styles, bold/italic/underline/strike, bullet lists, tables, created date.
+    - **Markdown** (Obsidian frontmatter title/created; Notion: the 32-character id is removed from the name; `- [ ]` tasks → checklist).
+    - **HTML** (Notion/Keep pages; relative images embedded).
+    - **.txt**.
+  - All HTML goes through `sanitizeHTML`.
+  - Duplicate detection: an FNV fingerprint stored as `importKey` on non-confidential notes only.
+  - Limits: 500 MB, 5,000 notes, no ZIP64.
+- UI:
+  - "Import notes" button on My Notes, plus a card in Settings → Storage & backup.
+  - Dialog with per-app how-to steps.
+  - Preview with checkboxes, Select all / Clear, category picker (Confidential asks for the vault first and encrypts), "Keep the original dates", "Skip notes I already imported", "Include archived notes", and a list of skipped files with reasons.
+- `notes.saveNote(note, { keepUpdatedAt })` now keeps the original edit date for imports and stores `importKey`. The calendar `day` comes from the original created date.
+- 40 new text keys in EN + TL. CSS in style.css. `js/importer.js` added to the service-worker shell; cache `bnp-v1.2.0`; APP_VERSION/package.json 1.2.0; bundle rebuilt.
+- Tests: new `tests/t9-import.mjs` with sample exports in `tests/fixtures/import/` (Keep Takeout zip, Notion zip-in-zip, Simplenote, Word, txt, md, malicious HTML, backup, mp3). Result: 67/67, over http and file://. Regression t1–t8: 181/181. **Total 248/248.**
+- **NOT verified:** real exports from the user's actual apps (the fixtures follow the documented formats, but real Takeout files can differ); importing on the real Android APK (the file picker in the Capacitor WebView should work but was not tested on a phone); Xiaomi Notes has no export format of its own, so the user must share each note as text.
 
 ## Session 5 — Android APK via GitHub Actions (v1.1.0)
 User's choices: GitHub only (no Play Store, no PWABuilder); a proper signing key (installs Java once); add Android add-ons so backups, sharing, Print/PDF and reminders work in the APK.
@@ -86,6 +110,12 @@ Everything is in the project folder: `index.html`, `manifest.json`, `service-wor
 1. User: test with real **ESV** and **Gemini** keys (Settings → Bible / AI → Save & test).
 2. User: push to GitHub and enable Pages (README §5), then install on the Xiaomi phone.
 3. Optional: QR code for authenticator setup; fuller Tagalog translation of the help texts; more reading-plan templates.
+
+## Exact next action (after session 6)
+1. Finish the push from session 5 if it isn't done (`git pull --rebase`, `git push`).
+2. Commit the import feature: `git add .`, `git commit -m "Add import notes from other apps (v1.2.0)"`, `git push`.
+3. Release the APK: `git tag v1.2.0`, `git push origin v1.2.0`, `gh run watch`. If it fails, run `gh run view --log-failed` and send the output to Claude.
+4. Try a real Google Keep Takeout zip on the PC and on the phone.
 
 ## Exact next action (after session 5)
 1. Push the project to GitHub (docs/PUBLISHING.md).

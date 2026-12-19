@@ -9,6 +9,7 @@ import { listReadable, testEsvKey, esvCacheInfo, clearEsvCache, downloadedTransl
 import { listModels, testConnection, FALLBACK_MODELS, MODES } from './ai.js';
 import { setupWizard, showRecoveryCode, ensureUnlocked, renderLockPill } from './vault-ui.js';
 import { exportDialog, importBackupFlow, APP_VERSION } from './backup.js';
+import { openImportDialog } from './importer.js';
 import { renderReminderSettings } from './reminders.js';
 import { go, buildNav } from './navigation.js';
 import { DEVELOPER } from './developer.js';
@@ -284,6 +285,8 @@ async function storage(body) {
     card(t('backupRestore'),
       h('p', {}, last ? t('lastBackup', { d: fmtDate(last) }) : t('neverBackedUp')),
       h('div', { class: 'row wrap gap' }, btn(t('exportBackup'), { icon: 'download', kind: 'primary', onClick: exportDialog }), btn(t('restoreBackup'), { icon: 'upload', onClick: () => importBackupFlow(() => go('#/settings?s=storage')) }))),
+    card(t('impTitle'), h('p', {}, t('impSettingsHelp')),
+      h('div', { class: 'row wrap gap' }, btn(t('impButton'), { icon: 'upload', kind: 'primary', onClick: () => openImportDialog(() => go('#/notes')) }))),
     card(t('downloadedTranslations'), h('p', {}, dl.length ? dl.map(x => x.toUpperCase()).join(', ') : t('noneDownloaded')), h('p', { class: 'muted small' }, t('esvCacheUsage', { n: esv.total, max: esv.max })),
       h('div', { class: 'row wrap gap' }, btn(t('manageDownloads'), { icon: 'download', onClick: () => go('#/downloads') }), esv.total ? btn(t('clearEsvCache'), { icon: 'trash', onClick: async () => { await clearEsvCache(); toast(t('cleared'), 'success'); go('#/settings?s=storage'); } }) : null)),
     card(t('clearCache'), h('p', { class: 'muted' }, t('clearCacheHelp')),

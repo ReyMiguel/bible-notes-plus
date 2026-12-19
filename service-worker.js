@@ -5,14 +5,14 @@
  * - User data (notes, decrypted confidential content) is never stored in any cache — it lives only in IndexedDB.
  * Bump CACHE_VERSION whenever app files change so users receive the update.
  */
-const CACHE_VERSION = 'bnp-v1.1.0';
+const CACHE_VERSION = 'bnp-v1.2.0';
 const SHELL = [
   './', 'index.html', 'manifest.json',
   'css/themes.css', 'css/style.css', 'css/editor.css', 'css/responsive.css',
   'js/boot.js', 'js/embedded-data.js', 'js/app.js', 'js/utils.js', 'js/icons.js', 'js/i18n.js', 'js/database.js', 'js/prefs.js', 'js/navigation.js',
   'js/books.js', 'js/bibleref.js', 'js/bible.js', 'js/bible-downloads.js', 'js/notes.js', 'js/categories.js', 'js/editor.js',
   'js/sanitize.js', 'js/markdown.js', 'js/encryption.js', 'js/vault-ui.js', 'js/ai.js', 'js/settings.js', 'js/backup.js',
-  'js/reminders.js', 'js/plans.js', 'js/bookmarks.js', 'js/dashboard.js', 'js/accessibility.js', 'js/developer.js', 'js/native.js',
+  'js/reminders.js', 'js/plans.js', 'js/bookmarks.js', 'js/dashboard.js', 'js/accessibility.js', 'js/developer.js', 'js/native.js', 'js/importer.js',
   'data/bible-metadata.json', 'data/daily-verses.json', 'data/bibles/index.json',
   'assets/icons/icon-192.png', 'assets/icons/icon-512.png', 'assets/icons/icon-maskable-512.png', 'assets/icons/apple-touch-icon.png', 'assets/icons/favicon-32.png',
   'assets/fonts/lora-latin-400-normal.woff2', 'assets/fonts/lora-latin-400-italic.woff2', 'assets/fonts/lora-latin-700-normal.woff2',

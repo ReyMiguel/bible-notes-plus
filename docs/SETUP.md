@@ -130,7 +130,7 @@ cd tests
 npm install
 npx playwright install chromium
 # in another terminal, serve the app on port 8765:  python -m http.server 8765
-npm test        # t6: opening index.html from disk (file://); t8: Android app behaviour with a simulated native bridge
+npm test        # t9: importing notes from other apps (sample exports in tests/fixtures/import); t6: opening index.html from disk (file://); t8: Android app behaviour with a simulated native bridge
 ```
 
 The test results at the time of writing are in `HANDOFF.md` in the project folder.
@@ -140,6 +140,7 @@ Gemini and ESV calls are tested against **local mock servers** that follow the d
 
 - Reminders rely on the browser. They are reliable only while the app is open or was recently used, and may be delayed or missing on some phones when the app is closed.
 - The Filipino/Tagalog interface covers the main screens. Some longer help texts are still in English.
+- Importing: `.zip` files over 4 GB (ZIP64) aren't supported; export fewer notes at a time. Xiaomi Notes and Samsung Notes have no full export, so share each note as text or Word. Old `.doc` files must be saved as `.docx` first.
 - PDF export uses the browser's **Print → Save as PDF**.
 - The authenticator setup shows a setup key to type in (no QR code).
 - The rich-text editor uses the browser's built-in editing commands (`execCommand`). This is widely supported, but older or unusual browsers may behave slightly differently.

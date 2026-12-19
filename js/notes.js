@@ -11,6 +11,7 @@ import { ensureUnlocked } from './vault-ui.js';
 import { getPrefs, savePrefs, FONTS } from './prefs.js';
 import { go } from './navigation.js';
 import * as native from './native.js';
+import { openImportDialog } from './importer.js';
 
 export const SECURE_CAT = 'confidential';
 const plainCache = new Map(); // decrypted confidential notes (memory only; cleared on lock)
@@ -43,12 +44,17 @@ export async function getNote(id) { return openRecord(await db.get('notes', id))
  * flags and category remain readable. NOTE: encryptJSON is invoked synchronously (before any await)
  * so a save started right before an auto-lock still captures the key.
  */
-export function saveNote(note) {
+// Imported notes keep a fingerprint (non-confidential only) so re-importing the same file skips duplicates.
+const importKeyOf = (note) => (note.categoryId === SECURE_CAT ? null : (note.importKey || null));
+
+export function saveNote(note, { keepUpdatedAt = false } = {}) {
   const now = Date.now();
   const base = {
-    id: note.id, categoryId: note.categoryId || 'personal', createdAt: note.createdAt || now, updatedAt: now,
+    id: note.id, categoryId: note.categoryId || 'personal', createdAt: note.createdAt || now,
+    updatedAt: keepUpdatedAt && note.updatedAt ? note.updatedAt : now,
     pinned: !!note.pinned, favorite: !!note.favorite, archived: !!note.archived, deletedAt: note.deletedAt || null,
     source: note.source || null, day: note.day || dayKey(new Date(note.createdAt || now)),
+    importKey: importKeyOf(note),
   };
   const content = { title: (note.title || '').slice(0, 300), html: sanitizeHTML(note.html || ''), style: note.style || {} };
   if (base.categoryId === SECURE_CAT) {
@@ -155,6 +161,7 @@ export async function renderNotesList(main, params = {}, { lessonsOnly = false }
     h('div', { class: 'toolbar-row' },
       btn(lessonsOnly ? t('newLesson') : t('newNote'), { icon: 'plus', kind: 'primary', onClick: newNote }),
       lessonsOnly ? btn(t('createLessonWithAI'), { icon: 'ai', onClick: () => go('#/ai?mode=sermon') }) : btn(t('manageCategories'), { icon: 'tag', onClick: () => openCategoryManager(() => go(location.hash)) }),
+      lessonsOnly ? null : btn(t('impButton'), { icon: 'upload', onClick: () => openImportDialog(() => go('#/notes')) }),
       btn(t('notesCalendar'), { icon: 'calendar', onClick: () => go('#/calendar') })),
     h('div', { class: 'filter-row' },
       h('div', { class: 'grow' }, search),

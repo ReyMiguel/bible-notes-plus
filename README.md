@@ -28,6 +28,7 @@ Bible Notes+ was made with senior citizens in mind: large readable text, clear l
 - **AI Bible assistant (Google Gemini):** answers questions, explains passages, and writes devotionals, Bible studies and full sermons. Answers are grounded in the actual Bible text, and every reference is checked to make sure it exists.
 - **Reading plans:** ready-made plans (Bible in a year, Gospels in 30 days, and more) or your own custom plan.
 - **Personalization:** six themes, adjustable fonts and sizes, English or Filipino interface, and reminders.
+- **Import from other apps:** bring in notes from Google Keep, Word, Notion, Obsidian, Simplenote, or any text, Markdown or HTML file. Checklists, pins and original dates are kept.
 - **Backup and restore:** move all your notes to another device, with an optional password-protected backup.
 - **Works everywhere:** Android app (APK), installable web app on Android and Windows, or just a browser. It also works offline.
 
