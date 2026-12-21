@@ -1,6 +1,6 @@
 # HANDOFF — Bible Notes+
 
-_Last updated: 2026-12-19 01:45 (Asia/Manila), v1.2.0_
+_Last updated: 2026-12-21 21:30 (Asia/Manila), v1.3.0_
 
 ## Objective
 Build **Bible Notes+**, a complete, installable, offline-capable PWA, per the 21-section specification. It uses vanilla HTML/CSS/JS, IndexedDB, Web Crypto and Gemini, with no frameworks and no backend. Then help the user publish it to GitHub using the Git command line.
@@ -18,6 +18,36 @@ Build **Bible Notes+**, a complete, installable, offline-capable PWA, per the 21
 - "Both" PIN + password means **both are required** to unlock.
 - Default categories (Personal, Confidential, Bible Lessons) can be renamed and reordered but **not deleted** (Confidential is tied to encryption, Lessons to its own page).
 - Under "No lock", notes are still AES-encrypted, with a non-extractable device key. Backups of such notes require a backup password.
+
+## Assumptions (session 7)
+- "Bible notes" in the share request means the existing **Bible Lessons** category.
+
+## Session 7 — "Share → Bible Notes+" from other notes apps (v1.3.0)
+User's request: when they tap Share in another notes app, Bible Notes+ should appear, import the note automatically, and ask whether it is Personal, Confidential, Bible notes (= the **Bible Lessons** category), or another/new category.
+State checked first: the PC folder matched session 6; v1.2.0 was committed, pushed and tagged (`.git/refs/tags/v1.2.0`). **Whether the v1.2.0 APK build succeeded is unknown** (this session can't read GitHub Actions).
+Done:
+- **Android (APK):**
+  - `native-android/ShareReceiverPlugin.java`, a Capacitor plugin inside the app (`ShareReceiver`). It handles ACTION_SEND and SEND_MULTIPLE: subject/title, text, HTML text, EXTRA_STREAM and ClipData files (max 20 files, 20 MB each, read as base64). It ignores launches from Recents, clears the activity intent so a share isn't imported twice, emits `shareReceived`, and exposes `getPending()`.
+  - `tools/patch-android.mjs` runs as the `capacitor:sync:after` npm script (so **the workflow file is unchanged**). It copies the plugin, rewrites `MainActivity` to `registerPlugin(ShareReceiverPlugin.class)`, and adds the SEND/SEND_MULTIPLE intent filters (text/*, image/*, .docx, zip, json). It is idempotent.
+- **Installed web app:** `manifest.json` `share_target` (multipart POST to `./share-target`). The service worker stores the share in the `bnp-share-inbox` cache and redirects to `./?shared=<id>#/home`. The page reads it, then empties the cache and cleans the URL.
+- `js/share-receive.js` (started from app.js):
+  - Turns the share into notes. Title comes from the subject or the first line; the repeated title line is dropped; ☐/☑/[ ]/[x] lines become checklists; links are clickable; pictures are embedded; files go through `importer.parseFiles`; all HTML is sanitized.
+  - Dialog "Save shared note": editable title, preview, one-tap tiles for Personal / Confidential (asks for the vault, encrypts) / Bible Lessons / other categories / **New category…**.
+  - Then opens the note (or the category's list when there are several notes). Several shares are queued.
+- Small changes:
+  - `categories.editCategoryDialog` now returns the category (still truthy).
+  - `importer.importNotes` returns `ids`; `textToHtml` and `imageToDataUrl` are exported.
+  - The Import dialog has a "Share from another app" tip.
+  - 21 new text keys in EN + TL; CSS added.
+  - v1.3.0 (APP_VERSION, package.json, SW cache `bnp-v1.3.0`); bundle rebuilt.
+- Verified here:
+  - The patch ran through the real `npx cap add android` + `cap sync` (Capacitor 9.2, Node 24). The manifest is valid XML and the patch is applied once.
+  - The plugin and MainActivity compile with javac 21 against stand-in classes that copy the real Capacitor 9 signatures (from its source) and the Android SDK signatures. Only deprecation warnings (needed for Android 8); no `-Werror` in the project.
+  - New `tests/t10-share.mjs`: 38/38 (simulated native bridge + a real POST through the real service worker). Regression t1–t9: 248/248. **Total 286/286.**
+- **NOT verified:**
+  - The real Gradle build: the real android.jar couldn't be downloaded here (Maven blocked), so the first real compile is on GitHub.
+  - A real phone: whether each app (Keep, Xiaomi Notes, Samsung Notes) sends title/text the way the code expects.
+  - Web Share Target on a real installed PWA.
 
 ## Session 6 — Import notes from other apps (v1.2.0)
 User's request: "there should be an import feature where the user can import the notes from other notes app". Choices: Google Keep, plain text / Markdown / Word, and other apps (Notion, Obsidian, Simplenote, HTML). The user chooses the category each time.
@@ -110,6 +140,12 @@ Everything is in the project folder: `index.html`, `manifest.json`, `service-wor
 1. User: test with real **ESV** and **Gemini** keys (Settings → Bible / AI → Save & test).
 2. User: push to GitHub and enable Pages (README §5), then install on the Xiaomi phone.
 3. Optional: QR code for authenticator setup; fuller Tagalog translation of the help texts; more reading-plan templates.
+
+## Exact next action (after session 7)
+1. Check that the v1.2.0 APK built: `gh run list --workflow "Build Android APK" --limit 3`.
+2. `git add .`, `git commit -m "Share notes from other apps into Bible Notes+ (v1.3.0)"`, `git push`.
+3. `git tag v1.3.0`, `git push origin v1.3.0`, `gh run watch`. If it fails, run `gh run view --log-failed` and send the output to Claude (most likely spot: ShareReceiverPlugin.java).
+4. Install the v1.3.0 APK, then in Google Keep / Xiaomi Notes tap Share → Bible Notes+ and try Personal, Confidential and New category.
 
 ## Exact next action (after session 6)
 1. Finish the push from session 5 if it isn't done (`git pull --rebase`, `git push`).

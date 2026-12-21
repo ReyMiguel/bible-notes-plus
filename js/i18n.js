@@ -234,6 +234,13 @@ const en = {
   impUnsupported: 'file type not supported', impErrJson: 'the file is damaged (not valid JSON)', impErrZip: 'could not open this .zip file',
   impErrZip64: 'this .zip is too large (over 4 GB). Export fewer notes at a time', impErrZipMethod: 'this .zip uses an unsupported compression',
   impErrDocx: 'not a valid Word (.docx) file', impErrTooBig: 'These files are too large (over 500 MB). Import fewer at a time.', impErrMaxNotes: 'only {n} notes can be imported at once',
+  shareTitle: 'Save shared note', shareTitleMany: 'Save shared notes', shareWhere: 'Where should this note go?', shareWhereMany: 'Where should these notes go?',
+  shareManyNotes: '{n} notes were shared', shareAndMore: '…and {n} more', shareNewCategory: 'New category…', shareEncrypted: 'locked & encrypted',
+  shareSavedTo: 'Saved to {cat}.', shareSavedManyTo: '{n} notes saved to {cat}.', shareSomeSkipped: '{n} shared file(s) could not be read.',
+  shareFailed: 'Could not save the shared note', shareReadFailed: 'The shared note could not be received. Please share it again.',
+  shareNothing: 'Nothing that can be saved as a note was shared.', shareUntitled: 'Shared note', sharePicture: 'Shared picture', shareChecklist: 'Checklist',
+  shareImageFailed: 'this picture could not be read', shareHasPicture: 'The shared picture will be saved in the note.',
+  shareHowTitle: 'Share from another app', shareHowText: 'In your other notes app, open a note and tap Share, then choose Bible Notes+. You will be asked where to save it.',
 };
 
 const tl = {
@@ -289,6 +296,13 @@ const tl = {
   impUnsupported: 'hindi suportado ang uri ng file', impErrJson: 'sira ang file (hindi valid na JSON)', impErrZip: 'hindi mabuksan ang .zip file',
   impErrZip64: 'masyadong malaki ang .zip (higit 4 GB). Mag-export ng mas kaunti', impErrZipMethod: 'hindi suportado ang compression ng .zip na ito',
   impErrDocx: 'hindi valid na Word (.docx) file', impErrTooBig: 'Masyadong malaki ang mga file (higit 500 MB). Mag-import ng mas kaunti.', impErrMaxNotes: '{n} tala lang ang puwedeng i-import nang sabay',
+  shareTitle: 'I-save ang ibinahaging tala', shareTitleMany: 'I-save ang mga ibinahaging tala', shareWhere: 'Saan ilalagay ang talang ito?', shareWhereMany: 'Saan ilalagay ang mga talang ito?',
+  shareManyNotes: '{n} tala ang ibinahagi', shareAndMore: '…at {n} pa', shareNewCategory: 'Bagong kategorya…', shareEncrypted: 'naka-lock at naka-encrypt',
+  shareSavedTo: 'Na-save sa {cat}.', shareSavedManyTo: '{n} tala ang na-save sa {cat}.', shareSomeSkipped: '{n} file ang hindi mabasa.',
+  shareFailed: 'Hindi ma-save ang ibinahaging tala', shareReadFailed: 'Hindi natanggap ang ibinahaging tala. Pakibahagi ulit.',
+  shareNothing: 'Walang naibahaging maaaring i-save bilang tala.', shareUntitled: 'Ibinahaging tala', sharePicture: 'Ibinahaging larawan', shareChecklist: 'Checklist',
+  shareImageFailed: 'hindi mabasa ang larawang ito', shareHasPicture: 'Mase-save sa tala ang ibinahaging larawan.',
+  shareHowTitle: 'Magbahagi mula sa ibang app', shareHowText: 'Sa iyong ibang notes app, buksan ang tala at pindutin ang Share, saka piliin ang Bible Notes+. Tatanungin ka kung saan ito ise-save.',
 };
 
 const dicts = { en, tl };

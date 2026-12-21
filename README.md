@@ -29,6 +29,7 @@ Bible Notes+ was made with senior citizens in mind: large readable text, clear l
 - **Reading plans:** ready-made plans (Bible in a year, Gospels in 30 days, and more) or your own custom plan.
 - **Personalization:** six themes, adjustable fonts and sizes, English or Filipino interface, and reminders.
 - **Import from other apps:** bring in notes from Google Keep, Word, Notion, Obsidian, Simplenote, or any text, Markdown or HTML file. Checklists, pins and original dates are kept.
+- **Share from other apps:** in Google Keep, Xiaomi Notes or any app, tap **Share → Bible Notes+**. The app asks whether the note is Personal, Confidential, a Bible Lesson, or goes in another or new category, then saves it.
 - **Backup and restore:** move all your notes to another device, with an optional password-protected backup.
 - **Works everywhere:** Android app (APK), installable web app on Android and Windows, or just a browser. It also works offline.
 

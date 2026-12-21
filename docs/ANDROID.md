@@ -130,6 +130,15 @@ Requires **Android 8.0 or newer**.
 | Backups, recovery code, Print / PDF | Opens Android's share menu, where you can save to Files or Google Drive, or send by Messenger or Gmail. Print/PDF shares a formatted page you can open and print. |
 | Reminders | Real Android notifications that arrive even when the app is closed. They may come a few minutes late, because Android groups alarms to save battery. |
 | Notes | Stored on the phone, separate from the browser version. Use Settings → Storage & backup to move them. |
+| Share from other apps | **Bible Notes+** appears in Android's Share menu. In Google Keep, Xiaomi Notes, Samsung Notes, Word, a browser or a gallery, tap **Share → Bible Notes+**, then pick **Personal**, **Confidential**, **Bible Lessons**, another category, or **New category…**. Text, checklists, links, pictures, Word files and Keep/Notion/Simplenote exports are accepted. |
+
+## How the Share menu entry is added
+`android/` is generated fresh on every build, so the Share menu is added after each `npx cap sync` by `tools/patch-android.mjs` (the `capacitor:sync:after` script in `package.json`). It:
+1. copies `native-android/ShareReceiverPlugin.java` (receives the shared text/files) into the generated project,
+2. registers it in `MainActivity.java`,
+3. adds the "Share" intent filters (text, pictures, Word, .zip, .json) to `AndroidManifest.xml`.
+
+The workflow file doesn't need any change for this. If a build fails in "Build release APK" with an error in `ShareReceiverPlugin.java`, send the log from `gh run view --log-failed`.
 
 ## Updating the app's code later
 After changing files in `js/` or `data/`, run `npm run build` (see [SETUP.md](SETUP.md)), commit and push, then tag a new version.

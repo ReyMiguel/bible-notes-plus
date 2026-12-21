@@ -19,6 +19,7 @@ import { renderBookmarks } from './bookmarks.js';
 import { renderPlans } from './plans.js';
 import { renderSettings } from './settings.js';
 import { isNative, initNativeListeners } from './native.js';
+import { startShareReceiver } from './share-receive.js';
 
 async function boot() {
   try { await openDB(); }
@@ -60,6 +61,7 @@ async function boot() {
   hideSplash();
   startReminderEngine();
   initNativeListeners();
+  startShareReceiver();
   registerServiceWorker();
   requestPersistence();
 }

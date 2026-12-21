@@ -1247,7 +1247,28 @@
         impErrZipMethod: "this .zip uses an unsupported compression",
         impErrDocx: "not a valid Word (.docx) file",
         impErrTooBig: "These files are too large (over 500 MB). Import fewer at a time.",
-        impErrMaxNotes: "only {n} notes can be imported at once"
+        impErrMaxNotes: "only {n} notes can be imported at once",
+        shareTitle: "Save shared note",
+        shareTitleMany: "Save shared notes",
+        shareWhere: "Where should this note go?",
+        shareWhereMany: "Where should these notes go?",
+        shareManyNotes: "{n} notes were shared",
+        shareAndMore: "\u2026and {n} more",
+        shareNewCategory: "New category\u2026",
+        shareEncrypted: "locked & encrypted",
+        shareSavedTo: "Saved to {cat}.",
+        shareSavedManyTo: "{n} notes saved to {cat}.",
+        shareSomeSkipped: "{n} shared file(s) could not be read.",
+        shareFailed: "Could not save the shared note",
+        shareReadFailed: "The shared note could not be received. Please share it again.",
+        shareNothing: "Nothing that can be saved as a note was shared.",
+        shareUntitled: "Shared note",
+        sharePicture: "Shared picture",
+        shareChecklist: "Checklist",
+        shareImageFailed: "this picture could not be read",
+        shareHasPicture: "The shared picture will be saved in the note.",
+        shareHowTitle: "Share from another app",
+        shareHowText: "In your other notes app, open a note and tap Share, then choose Bible Notes+. You will be asked where to save it."
       };
       tl = {
         developedBy: "Ginawa ni",
@@ -1489,7 +1510,28 @@
         impErrZipMethod: "hindi suportado ang compression ng .zip na ito",
         impErrDocx: "hindi valid na Word (.docx) file",
         impErrTooBig: "Masyadong malaki ang mga file (higit 500 MB). Mag-import ng mas kaunti.",
-        impErrMaxNotes: "{n} tala lang ang puwedeng i-import nang sabay"
+        impErrMaxNotes: "{n} tala lang ang puwedeng i-import nang sabay",
+        shareTitle: "I-save ang ibinahaging tala",
+        shareTitleMany: "I-save ang mga ibinahaging tala",
+        shareWhere: "Saan ilalagay ang talang ito?",
+        shareWhereMany: "Saan ilalagay ang mga talang ito?",
+        shareManyNotes: "{n} tala ang ibinahagi",
+        shareAndMore: "\u2026at {n} pa",
+        shareNewCategory: "Bagong kategorya\u2026",
+        shareEncrypted: "naka-lock at naka-encrypt",
+        shareSavedTo: "Na-save sa {cat}.",
+        shareSavedManyTo: "{n} tala ang na-save sa {cat}.",
+        shareSomeSkipped: "{n} file ang hindi mabasa.",
+        shareFailed: "Hindi ma-save ang ibinahaging tala",
+        shareReadFailed: "Hindi natanggap ang ibinahaging tala. Pakibahagi ulit.",
+        shareNothing: "Walang naibahaging maaaring i-save bilang tala.",
+        shareUntitled: "Ibinahaging tala",
+        sharePicture: "Ibinahaging larawan",
+        shareChecklist: "Checklist",
+        shareImageFailed: "hindi mabasa ang larawang ito",
+        shareHasPicture: "Mase-save sa tala ang ibinahaging larawan.",
+        shareHowTitle: "Magbahagi mula sa ibang app",
+        shareHowText: "Sa iyong ibang notes app, buksan ang tala at pindutin ang Share, saka piliin ang Bible Notes+. Tatanungin ka kung saan ito ise-save."
       };
       dicts = { en, tl };
       lang = "en";
@@ -1674,7 +1716,7 @@
     "js/native.js"() {
       cap = () => window.Capacitor;
       isNative = () => !!(cap() && typeof cap().isNativePlatform === "function" && cap().isNativePlatform());
-      call = (plugin, method, options = {}) => cap().nativePromise(plugin, method, options);
+      call = (plugin2, method, options = {}) => cap().nativePromise(plugin2, method, options);
       safeName = (name) => String(name || "file").replace(/[^\w\-. ]+/g, "").replace(/\s+/g, " ").trim().slice(0, 80) || "file";
     }
   });
@@ -2271,9 +2313,9 @@
       cat.emoji = v.emoji;
       cat.color = v.color;
       await saveCategory(cat);
-    } else await createCategory(v);
+    } else cat = await createCategory(v);
     toast(t("saved"), "success");
-    return true;
+    return cat;
   }
   var DEFAULT_CATEGORIES, EMOJIS, COLORS, cache;
   var init_categories = __esm({
@@ -3296,10 +3338,10 @@ If you lose BOTH your PIN/password AND this code, your confidential notes cannot
     let done = have.size;
     onProgress({ done, total: 66, bytes: rec.bytes });
     try {
-      const queue = [...todo];
+      const queue2 = [...todo];
       const worker = async () => {
-        while (queue.length) {
-          const b = queue.shift();
+        while (queue2.length) {
+          const b = queue2.shift();
           const data = await fetchBookFile(trans, b, controller.signal);
           await put("bibleBooks", { id: `${trans}:${b}`, trans, b, c: data.c });
           rec.books = [.../* @__PURE__ */ new Set([...rec.books, b])].sort((x, y) => x - y);
@@ -4533,6 +4575,7 @@ If you lose BOTH your PIN/password AND this code, your confidential notes cannot
   async function importNotes(items, { categoryId, keepDates = true, skipDuplicates = true }) {
     const existing = new Set((await allNoteRecords()).map((r) => r.importKey).filter(Boolean));
     let added = 0, dups = 0;
+    const ids = [];
     for (const n of items) {
       const key = fingerprint(n);
       if (skipDuplicates && existing.has(key)) {
@@ -4540,8 +4583,9 @@ If you lose BOTH your PIN/password AND this code, your confidential notes cannot
         continue;
       }
       const now = Date.now();
+      const id = uid();
       await saveNote({
-        id: uid(),
+        id,
         title: n.title,
         html: n.html,
         categoryId,
@@ -4555,8 +4599,9 @@ If you lose BOTH your PIN/password AND this code, your confidential notes cannot
       }, { keepUpdatedAt: keepDates });
       existing.add(key);
       added++;
+      ids.push(id);
     }
-    return { added, dups };
+    return { added, dups, ids };
   }
   function openImportDialog(onDone) {
     const input = h("input", { type: "file", multiple: true, accept: ".zip,.json,.txt,.md,.markdown,.html,.htm,.docx", class: "sr-only", id: "imp-files" });
@@ -4572,6 +4617,7 @@ If you lose BOTH your PIN/password AND this code, your confidential notes cannot
         h("dl", { class: "meta-list imp-list" }, HOWTO.map(([app, key]) => [h("dt", {}, app), h("dd", {}, t(key))]).flat())
       ),
       h("p", { class: "muted small" }, t("impPrivacy")),
+      h("div", { class: "warn-box" }, icon("info"), h("p", {}, h("strong", {}, t("shareHowTitle") + ": "), t("shareHowText"))),
       input,
       h("label", { for: "imp-files", class: "btn btn-primary imp-pick" }, icon("upload"), h("span", { class: "btn-label" }, t("impChooseFiles"))),
       status
@@ -5469,8 +5515,8 @@ ${m.text}`;
   }
   function printDocument(title, html, subtitle = "") {
     if (isNative()) {
-      const esc2 = (x) => String(x || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-      const doc = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc2(title)}</title><style>body{font:17px/1.6 Georgia,serif;max-width:760px;margin:24px auto;padding:0 16px;color:#222}h1{font-size:1.8em}blockquote{border-left:4px solid #b98a2e;margin:12px 0;padding:6px 14px;background:#faf5ea}img{max-width:100%}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}.sub,.foot{color:#666;font-size:.9em}</style></head><body><h1>${esc2(title || t("untitled"))}</h1>${subtitle ? `<p class="sub">${esc2(subtitle)}</p>` : ""}${sanitizeHTML(html)}<p class="foot">Bible Notes+ \xB7 ${esc2(fmtDate(Date.now()))}</p></body></html>`;
+      const esc3 = (x) => String(x || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+      const doc = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc3(title)}</title><style>body{font:17px/1.6 Georgia,serif;max-width:760px;margin:24px auto;padding:0 16px;color:#222}h1{font-size:1.8em}blockquote{border-left:4px solid #b98a2e;margin:12px 0;padding:6px 14px;background:#faf5ea}img{max-width:100%}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}.sub,.foot{color:#666;font-size:.9em}</style></head><body><h1>${esc3(title || t("untitled"))}</h1>${subtitle ? `<p class="sub">${esc3(subtitle)}</p>` : ""}${sanitizeHTML(html)}<p class="foot">Bible Notes+ \xB7 ${esc3(fmtDate(Date.now()))}</p></body></html>`;
       toast(t("sharingAsFile"), "info");
       return saveFile(`${(title || "note").slice(0, 60)}.html`, doc, "text/html", t("printPdf")).catch((e) => {
         if (!/cancel/i.test(e?.message || "")) toast(t("errSaveFile") + " " + (e?.message || ""), "error");
@@ -7302,7 +7348,7 @@ ${m.text}`;
   init_prefs();
   var BACKUP_FORMAT = "bible-notes-plus-backup";
   var BACKUP_VERSION = 1;
-  var APP_VERSION = "1.2.0";
+  var APP_VERSION = "1.3.0";
   var DATA_STORES = ["notes", "categories", "bookmarks", "highlights", "history", "progress", "conversations", "plans", "reminders"];
   async function collectBackup({ includeKeys = false } = {}) {
     const data = {};
@@ -8162,6 +8208,276 @@ ${m.text}`;
 
   // js/app.js
   init_native();
+
+  // js/share-receive.js
+  init_utils();
+  init_icons();
+  init_i18n();
+  init_sanitize();
+  init_categories();
+  init_notes();
+  init_vault_ui();
+  init_importer();
+  init_navigation();
+  init_native();
+  var SHARE_INBOX = "bnp-share-inbox";
+  var queue = [];
+  var showing = false;
+  var esc2 = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  var CHECK_RE = /^\s*(?:[☐☑☒✓✔□■▢◻◼]|\[[ xX✓]\]|[-*]\s+\[[ xX]\])\s*/;
+  var DONE_RE = /^\s*(?:[☑☒✓✔■◼]|\[[xX✓]\]|[-*]\s+\[[xX]\])/;
+  function sharedTextToHtml(text) {
+    const lines = String(text).replace(/\r\n?/g, "\n").split("\n");
+    const out = [];
+    let para = [], list = [];
+    const linkify = (s) => esc2(s).replace(/\bhttps?:\/\/[^\s<>"']+/g, (u) => `<a href="${u}">${u}</a>`);
+    const flushPara = () => {
+      if (para.length) out.push(`<p>${para.map(linkify).join("<br>")}</p>`);
+      para = [];
+    };
+    const flushList = () => {
+      if (list.length) out.push('<ul class="checklist">' + list.map((l) => `<li data-checked="${l.done ? 1 : 0}"${l.done ? ' class="checked"' : ""}>${linkify(l.text)}</li>`).join("") + "</ul>");
+      list = [];
+    };
+    for (const line of lines) {
+      if (CHECK_RE.test(line)) {
+        flushPara();
+        list.push({ done: DONE_RE.test(line), text: line.replace(CHECK_RE, "") });
+        continue;
+      }
+      flushList();
+      if (!line.trim()) flushPara();
+      else para.push(line);
+    }
+    flushPara();
+    flushList();
+    return sanitizeHTML(out.join("")) || textToHtml(text);
+  }
+  function titleAndBody(subject, text) {
+    let title = String(subject || "").trim();
+    let body = String(text || "").replace(/\r\n?/g, "\n");
+    if (title) {
+      const first2 = body.split("\n")[0].trim();
+      if (first2 === title) body = body.split("\n").slice(1).join("\n").replace(/^\n+/, "");
+      return { title, body };
+    }
+    const lines = body.split("\n");
+    const firstIdx = lines.findIndex((l) => l.trim());
+    if (firstIdx < 0) return { title: "", body: "" };
+    if (CHECK_RE.test(lines[firstIdx])) return { title: t("shareChecklist"), body };
+    const first = lines[firstIdx].trim();
+    const rest = lines.slice(firstIdx + 1).join("\n").replace(/^\n+/, "");
+    if (first.length <= 80) return { title: first, body: rest.trim() ? rest : first };
+    return { title: first.slice(0, 60).replace(/\s+\S*$/, "") + "\u2026", body };
+  }
+  var b64ToBlob = (b64, type) => {
+    const bin = atob(b64);
+    const u = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    return new Blob([u], { type: type || "application/octet-stream" });
+  };
+  async function shareToNotes(share) {
+    const notes = [];
+    const skipped = [...share.skipped || []];
+    const images = [], docs = [];
+    for (const f of share.files || []) (/^image\//.test(f.type) || /\.(png|jpe?g|gif|webp|heic)$/i.test(f.name) ? images : docs).push(f);
+    let text = share.text || "";
+    if (share.url && !text.includes(share.url)) text = (text ? text + "\n" : "") + share.url;
+    if (text.trim() || share.html) {
+      const { title, body } = titleAndBody(share.title, text);
+      const html = share.html ? sanitizeHTML(share.html) : body.trim() ? sharedTextToHtml(body) : "";
+      notes.push({ title: title || t("shareUntitled"), html, source: "share" });
+    }
+    for (const img of images) {
+      const data = await imageToDataUrl(img);
+      if (!data) {
+        skipped.push(`${img.name}: ${t("shareImageFailed")}`);
+        continue;
+      }
+      const tag = `<p><img src="${data}" alt="${esc2(img.name)}"></p>`;
+      if (notes.length === 1 && notes[0].source === "share") notes[0].html += tag;
+      else notes.push({ title: share.title?.trim() || t("sharePicture"), html: tag, source: "share" });
+    }
+    if (docs.length) {
+      const res = await parseFiles(docs);
+      for (const n of res.notes) notes.push(n);
+      for (const s of res.skipped) skipped.push(`${s.name}: ${s.reason}`);
+      if (res.notes.length === 1 && !text.trim() && share.title?.trim()) res.notes[0].title = share.title.trim();
+    }
+    return { notes, skipped };
+  }
+  async function showShareDialog(share) {
+    if (share.error) {
+      await alertDialog(`${t("shareFailed")}: ${share.error}`, t("shareTitle"));
+      return;
+    }
+    let parsed;
+    try {
+      parsed = await shareToNotes(share);
+    } catch (e) {
+      await alertDialog(`${t("shareFailed")}: ${e.message || e}`, t("shareTitle"));
+      return;
+    }
+    const { notes, skipped } = parsed;
+    if (!notes.length) {
+      await alertDialog(t("shareNothing") + (skipped.length ? "\n\n" + skipped.slice(0, 8).map((s) => "\u2022 " + s).join("\n") : ""), t("shareTitle"));
+      return;
+    }
+    const single = notes.length === 1;
+    const titleInput = single ? h("input", { type: "text", class: "input-lg", value: notes[0].title, maxlength: 300, "aria-label": t("noteTitle"), id: "share-title" }) : null;
+    const excerpt = single ? notes[0].html.replace(/<img[^>]*>/g, " \u{1F5BC} ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim() : "";
+    const hasPicture = single && /<img/i.test(notes[0].html);
+    const cats = await listCategories();
+    const status = h("p", { class: "error-text", "aria-live": "polite" });
+    let busy = false;
+    const preview = single ? h(
+      "div",
+      { class: "share-preview" },
+      h("label", { class: "field" }, h("span", {}, t("noteTitle")), titleInput),
+      excerpt ? h("p", { class: "share-excerpt" }, excerpt.length > 280 ? excerpt.slice(0, 280) + "\u2026" : excerpt) : null,
+      hasPicture ? h("p", { class: "muted small" }, t("shareHasPicture")) : null
+    ) : h(
+      "div",
+      { class: "share-preview" },
+      h("p", {}, h("strong", {}, t("shareManyNotes", { n: notes.length }))),
+      h("ul", { class: "plain-list share-many" }, notes.slice(0, 50).map((n) => h("li", {}, "\u2022 " + (n.title || t("untitled"))))),
+      notes.length > 50 ? h("p", { class: "muted small" }, t("shareAndMore", { n: notes.length - 50 })) : null
+    );
+    let m;
+    const saveTo = async (categoryId, label) => {
+      if (busy) return;
+      busy = true;
+      status.textContent = "";
+      try {
+        if (categoryId === SECURE_CAT && !await ensureUnlocked()) {
+          busy = false;
+          return;
+        }
+        if (single && titleInput.value.trim()) notes[0].title = titleInput.value.trim();
+        const r = await importNotes(notes, { categoryId, keepDates: false, skipDuplicates: false });
+        m.close("saved");
+        toast(single ? t("shareSavedTo", { cat: label }) : t("shareSavedManyTo", { n: r.added, cat: label }), "success", 5e3);
+        if (skipped.length) toast(t("shareSomeSkipped", { n: skipped.length }), "info", 6e3);
+        go(single ? `#/note/${r.ids[0]}` : `#/notes?cat=${encodeURIComponent(categoryId)}`);
+      } catch (e) {
+        status.textContent = `${t("shareFailed")}: ${e.message || e}`;
+        busy = false;
+      }
+    };
+    const catButton = (c) => {
+      const label = categoryName(c);
+      return h(
+        "button",
+        {
+          type: "button",
+          class: "btn share-cat",
+          style: `--cat:${c.color || "var(--accent)"}`,
+          "data-cat": c.id,
+          onclick: () => saveTo(c.id, label)
+        },
+        h("span", { class: "share-cat-emoji", "aria-hidden": "true" }, c.emoji || "\u{1F4DD}"),
+        h("span", { class: "btn-label" }, label),
+        c.id === SECURE_CAT ? h("small", { class: "muted" }, t("shareEncrypted")) : null
+      );
+    };
+    const order = ["personal", SECURE_CAT, "lessons"];
+    const main = order.map((id) => cats.find((c) => c.id === id)).filter(Boolean);
+    const others = cats.filter((c) => !order.includes(c.id));
+    const body = h(
+      "div",
+      { class: "stack" },
+      preview,
+      h("h3", { class: "share-ask" }, single ? t("shareWhere") : t("shareWhereMany")),
+      h("div", { class: "share-cats" }, main.map(catButton)),
+      others.length ? h("div", { class: "share-cats share-cats-others" }, others.map(catButton)) : null,
+      h(
+        "div",
+        { class: "share-cats" },
+        h("button", {
+          type: "button",
+          class: "btn share-cat share-cat-new",
+          onclick: async () => {
+            if (busy) return;
+            const cat = await editCategoryDialog(null);
+            if (cat && cat.id) await saveTo(cat.id, categoryName(cat));
+          }
+        }, icon("plus"), h("span", { class: "btn-label" }, t("shareNewCategory")))
+      ),
+      status,
+      skipped.length ? h(
+        "details",
+        {},
+        h("summary", {}, t("impSkippedN", { n: skipped.length })),
+        h("ul", { class: "plain-list small" }, skipped.slice(0, 50).map((s) => h("li", {}, s)))
+      ) : null
+    );
+    await new Promise((resolve) => {
+      m = modal({ title: single ? t("shareTitle") : t("shareTitleMany"), body, wide: true, actions: [{ label: t("cancel"), value: null }], onClose: resolve });
+    });
+  }
+  async function enqueue(share) {
+    queue.push(share);
+    if (showing) return;
+    showing = true;
+    try {
+      while (queue.length) await showShareDialog(queue.shift());
+    } finally {
+      showing = false;
+    }
+  }
+  var plugin = (method) => window.Capacitor.nativePromise("ShareReceiver", method, {});
+  async function pullNative() {
+    let res;
+    try {
+      res = await plugin("getPending");
+    } catch (e) {
+      console.warn("ShareReceiver unavailable", e);
+      return;
+    }
+    const s = res && res.share;
+    if (!s) return;
+    if (s.error) {
+      enqueue({ error: s.error });
+      return;
+    }
+    const files = (s.files || []).map((f) => new File([b64ToBlob(f.base64, f.mime)], f.name || "shared-file", { type: f.mime || "", lastModified: Date.now() }));
+    enqueue({ title: s.title, text: s.text, html: s.html, files, skipped: s.skipped || [] });
+  }
+  async function pullWebInbox() {
+    const params = new URLSearchParams(location.search);
+    const id = params.get("shared");
+    if (!id) return;
+    history.replaceState(null, "", location.pathname + location.hash);
+    if (id === "error" || !("caches" in window)) {
+      enqueue({ error: t("shareReadFailed") });
+      return;
+    }
+    const cache2 = await caches.open(SHARE_INBOX);
+    const metaRes = await cache2.match(`/share-inbox/${id}/share.json`);
+    if (!metaRes) return;
+    const meta = await metaRes.json();
+    const files = [];
+    for (const f of meta.files || []) {
+      const r = await cache2.match(f.key);
+      if (r) files.push(new File([await r.blob()], f.name || "shared-file", { type: f.type || "", lastModified: Date.now() }));
+    }
+    for (const req of await cache2.keys()) await cache2.delete(req);
+    enqueue({ title: meta.title, text: meta.text, url: meta.url, files });
+  }
+  function startShareReceiver() {
+    if (isNative()) {
+      try {
+        window.Capacitor.addListener("ShareReceiver", "shareReceived", () => pullNative());
+      } catch (e) {
+        console.warn(e);
+      }
+      pullNative();
+    } else if (/^https?:$/.test(location.protocol)) {
+      pullWebInbox().catch((e) => enqueue({ error: e.message || String(e) }));
+    }
+  }
+
+  // js/app.js
   async function boot() {
     try {
       await openDB();
@@ -8209,6 +8525,7 @@ ${m.text}`;
     hideSplash();
     startReminderEngine();
     initNativeListeners();
+    startShareReceiver();
     registerServiceWorker();
     requestPersistence();
   }

@@ -65,6 +65,7 @@ These need internet: AI answers, downloading translations, the ESV (except up to
 ```
 index.html            App shell (CSP: scripts only from this site)
 capacitor.config.json · resources/ · .github/workflows/android-release.yml   Android app (see ANDROID.md)
+native-android/ · tools/patch-android.mjs   Android "Share → Bible Notes+" receiver, added after each cap sync
 Start Bible Notes+.bat  Windows launcher (local server if Python exists, otherwise opens index.html)
 package.json · tools/build.mjs   Build step for js/app.bundle.js + js/embedded-data.js
 manifest.json         PWA manifest
@@ -75,6 +76,8 @@ js/
   app.bundle.js       Generated: all modules in one file (for file://)
   embedded-data.js    Generated: translation list + verse-of-the-day data (fetch() is blocked on file://)
   native.js           Android app bridge (file saving/sharing, notifications); does nothing in the browser
+  importer.js         Import notes from Google Keep, Word, Notion, Obsidian, Simplenote, text/Markdown/HTML
+  share-receive.js    "Share → Bible Notes+" from other apps: asks for the category, then saves
   app.js              Startup, routes, offline indicator, service-worker registration
   navigation.js       Hash router, sidebar (desktop) and bottom bar (mobile)
   database.js         IndexedDB wrapper (all user data)
@@ -130,7 +133,7 @@ cd tests
 npm install
 npx playwright install chromium
 # in another terminal, serve the app on port 8765:  python -m http.server 8765
-npm test        # t9: importing notes from other apps (sample exports in tests/fixtures/import); t6: opening index.html from disk (file://); t8: Android app behaviour with a simulated native bridge
+npm test        # t10: sharing notes from other apps (Android + installed web app); t9: importing notes from other apps (sample exports in tests/fixtures/import); t6: opening index.html from disk (file://); t8: Android app behaviour with a simulated native bridge
 ```
 
 The test results at the time of writing are in `HANDOFF.md` in the project folder.

@@ -67,7 +67,7 @@ export async function readZip(blob) {
 /* ------------------------------------------------------------------ */
 /* Converters → { title, html, createdAt?, updatedAt?, pinned?, archived?, source } */
 /* ------------------------------------------------------------------ */
-function textToHtml(text) {
+export function textToHtml(text) {
   return String(text).replace(/\r\n?/g, '\n').split(/\n{2,}/).map(par => `<p>${esc(par).replace(/\n/g, '<br>')}</p>`).join('');
 }
 
@@ -250,7 +250,7 @@ function fromSimplenote(o) {
   });
 }
 
-async function imageToDataUrl(blob, maxDim = 1200) {
+export async function imageToDataUrl(blob, maxDim = 1200) {
   if (blob.size > 15 * 1024 * 1024) return null;
   try {
     const bmp = await createImageBitmap(blob);
@@ -340,20 +340,22 @@ export function fingerprint(n) {
 export async function importNotes(items, { categoryId, keepDates = true, skipDuplicates = true }) {
   const existing = new Set((await allNoteRecords()).map(r => r.importKey).filter(Boolean));
   let added = 0, dups = 0;
+  const ids = [];
   for (const n of items) {
     const key = fingerprint(n);
     if (skipDuplicates && existing.has(key)) { dups++; continue; }
     const now = Date.now();
+    const id = uid();
     await saveNote({
-      id: uid(), title: n.title, html: n.html, categoryId, style: {},
+      id, title: n.title, html: n.html, categoryId, style: {},
       createdAt: keepDates && n.createdAt ? n.createdAt : now,
       updatedAt: keepDates && n.updatedAt ? n.updatedAt : now,
       pinned: n.pinned, archived: n.archived, source: 'import:' + (n.source || 'file'),
       importKey: categoryId === SECURE_CAT ? null : key,
     }, { keepUpdatedAt: keepDates });
-    existing.add(key); added++;
+    existing.add(key); added++; ids.push(id);
   }
-  return { added, dups };
+  return { added, dups, ids };
 }
 
 /* ------------------------------------------------------------------ */
@@ -376,6 +378,7 @@ export function openImportDialog(onDone) {
     h('details', { class: 'imp-howto' }, h('summary', {}, t('impHowTitle')),
       h('dl', { class: 'meta-list imp-list' }, HOWTO.map(([app, key]) => [h('dt', {}, app), h('dd', {}, t(key))]).flat())),
     h('p', { class: 'muted small' }, t('impPrivacy')),
+    h('div', { class: 'warn-box' }, icon('info'), h('p', {}, h('strong', {}, t('shareHowTitle') + ': '), t('shareHowText'))),
     input,
     h('label', { for: 'imp-files', class: 'btn btn-primary imp-pick' }, icon('upload'), h('span', { class: 'btn-label' }, t('impChooseFiles'))),
     status);

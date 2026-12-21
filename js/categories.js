@@ -98,7 +98,7 @@ export async function editCategoryDialog(cat) {
   ]);
   if (!v || !v.name.trim()) return false;
   if (cat) { cat.name = v.name.trim(); cat.emoji = v.emoji; cat.color = v.color; await saveCategory(cat); }
-  else await createCategory(v);
+  else cat = await createCategory(v);
   toast(t('saved'), 'success');
-  return true;
+  return cat; // truthy; the new or edited category
 }
